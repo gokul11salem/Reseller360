@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reseller360 · Smart Business Profit Manager</title>
+<style>
+:root{--primary:#4A9EEB;--primary-d:#1c6fc0;--soft:#EAF4FF;--bg:#F7FAFD;--card:#fff;--text:#2b2f36;--muted:#687083;--line:#e3ebf3;--ok:#1e8a5a;--warn:#c9761c;--bad:#bd4a4a;--shadow:0 1px 3px rgba(30,70,120,.07),0 6px 18px rgba(30,70,120,.05);--r:14px}
+[data-theme=dark]{--soft:#1d3045;--bg:#14181e;--card:#1c222b;--text:#e6e9ee;--muted:#9aa4b5;--line:#2c3541;--primary-d:#7dbbf5;--ok:#56c28f;--warn:#e7a057;--bad:#e58585}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 "Google Sans",Roboto,"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--text);background:linear-gradient(170deg,var(--soft) 0,var(--bg) 320px) fixed,var(--bg)}
+h1{font-size:22px;margin:0;font-weight:600}h2{font-size:15px;margin:0 0 12px;font-weight:600}
+p{margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:12px}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+#side{position:fixed;inset:0 auto 0 0;width:232px;background:var(--card);border-right:1px solid var(--line);padding:18px 12px;overflow:auto;z-index:5}
+.brand{font-size:19px;font-weight:700;color:var(--primary-d);padding:0 10px}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-bottom:14px}
+#side a{display:block;padding:9px 12px;border-radius:999px;color:var(--text);text-decoration:none;margin:2px 0;transition:background .2s}
+#side a:hover{background:var(--soft)}#side a.on{background:var(--soft);color:var(--primary-d);font-weight:600}
+#main{margin-left:232px;padding:22px 26px 30px;min-height:100vh}
+#view{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin-bottom:16px;min-width:0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:16px}
+.grid .card{margin:0}
+.two{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px}.two>.card{margin:0}
+.kpi{transition:transform .2s,box-shadow .2s}.kpi:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(30,70,120,.12)}
+.kpi span{color:var(--muted);font-size:12px;display:block}.kpi b{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi.hero{background:linear-gradient(135deg,#4A9EEB,#2f7fd0);color:#fff;border:0}.kpi.hero span{color:#eaf4ff}
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:7px 15px;cursor:pointer;transition:background .2s,border-color .2s}
+button:hover{border-color:var(--primary)}button.pri{background:var(--primary-d);border-color:var(--primary-d);color:#fff;font-weight:600}
+[data-theme=dark] button.pri{color:#10151c}
+button.link{border:0;background:none;color:var(--primary-d);padding:3px 6px}button.link.bad{color:var(--bad)}
+button.on{background:var(--soft);border-color:var(--primary);color:var(--primary-d);font-weight:600}
+input,select,textarea{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 10px;width:100%;min-width:0}
+.bar input,.bar select{width:auto}.bar input[type=search]{flex:1;min-width:180px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+input[type=checkbox]{width:auto;margin-right:6px}
+label{display:block;font-size:12px;color:var(--muted);min-width:0}label>input,label>select,label>textarea{margin-top:3px;font-size:14px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form .full{grid-column:1/-1}
+.quick{display:grid;grid-template-columns:2fr .7fr 1fr 1.2fr 1fr auto;gap:10px;align-items:end}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--muted);text-align:left;font-weight:600;border-bottom:1px solid var(--line);padding:8px 10px;white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.n{text-align:right;white-space:nowrap}tfoot td{font-weight:700;background:var(--soft)}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;background:var(--soft);color:var(--primary-d);font-size:12px;white-space:nowrap}
+.tag.ok{color:var(--ok)}.tag.bad{color:var(--bad)}.tag.warn{color:var(--warn)}
+.empty{text-align:center;padding:30px 12px;color:var(--muted)}
+.banner{background:var(--soft);border:1px solid var(--primary);border-radius:12px;padding:10px 14px;margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.banner.bad{border-color:var(--bad);color:var(--bad)}
+.calc{max-width:560px}.calc div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}.calc div.t{font-weight:700;border-bottom:2px solid var(--line)}
+.prog{height:7px;background:var(--soft);border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;background:var(--primary);border-radius:9px;animation:grow .8s ease}
+@keyframes grow{from{width:0}}
+.chart{width:100%;height:auto;display:block}.chart text{fill:var(--muted);font-size:11px}.chart .g{stroke:var(--line)}
+.chart rect.b{animation:rise .7s ease;transform-origin:bottom;transform-box:fill-box}@keyframes rise{from{transform:scaleY(0)}}
+.chart path.l{fill:none;stroke-width:2.5;stroke-dasharray:3000;animation:draw 1.2s ease}@keyframes draw{from{stroke-dashoffset:3000}}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin-top:8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.hb{margin-bottom:10px}.hb div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:3px}
+dialog{border:0;border-radius:18px;padding:0;width:min(680px,calc(100vw - 20px));max-height:92vh;background:var(--card);color:var(--text);box-shadow:0 20px 60px rgba(20,50,90,.3)}
+dialog::backdrop{background:rgba(25,45,70,.4)}
+dialog form{padding:20px}dialog h2{font-size:18px}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}
+.lines{display:grid;gap:8px;margin:12px 0}.line{display:grid;grid-template-columns:2.4fr .8fr 1fr auto;gap:8px;align-items:end}
+.err{color:var(--bad);margin-top:10px;font-weight:600}
+#toast{position:fixed;right:18px;bottom:18px;z-index:20;display:grid;gap:8px}
+#toast div{background:var(--ok);color:#fff;padding:10px 16px;border-radius:10px;box-shadow:var(--shadow);max-width:360px;animation:in .25s}#toast div.e{background:var(--bad)}
+[data-theme=dark] #toast div{color:#10151c}
+.thumb{width:36px;height:36px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:8px}
+footer{margin-top:26px;text-align:center;color:var(--muted);font-size:12px}footer a{color:var(--primary-d)}
+#bottom{display:none}
+/* report preview (always paper-white) */
+.paper{background:#fff;color:#222;border:1px solid #dde5ee;border-radius:8px;padding:22px;box-shadow:var(--shadow);overflow-x:auto;margin:0 auto 16px;max-width:820px}
+.paper.land{max-width:1140px}
+.paper h3{margin:0;font-size:18px}.paper .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid #4A9EEB;padding-bottom:8px;margin-bottom:12px}
+.paper .logo{height:44px;margin-right:10px;vertical-align:middle}
+.paper .sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:14px}
+.paper .sum div{border:1px solid #dde5ee;border-radius:6px;padding:6px 9px}.paper .sum span{display:block;font-size:11px;color:#667}
+.paper table{font-size:11.5px}.paper th{color:#333;border-bottom:1.5px solid #555;white-space:normal;padding:5px 6px}.paper td{border-bottom:1px solid #ddd;padding:5px 6px}.paper tfoot td{background:#EAF4FF}
+.paper tbody tr.tot td{font-weight:700;background:#EAF4FF}
+.paper .credit{margin-top:14px;font-size:10px;color:#777;text-align:center}
+@media(max-width:900px){
+ #side{display:none}#side.open{display:block;bottom:58px;width:100%;z-index:15}
+ #main{margin-left:0;padding:14px 12px 84px}
+ .two{grid-template-columns:minmax(0,1fr)}.quick{grid-template-columns:1fr 1fr}
+ #bottom{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);z-index:16}
+ #bottom a,#bottom button{border:0;border-radius:0;background:none;text-align:center;padding:16px 2px;color:var(--text);text-decoration:none;font-size:12px}
+ #bottom a.on{color:var(--primary-d);font-weight:700;background:var(--soft)}
+ #toast{bottom:70px;left:12px;right:12px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi b{font-size:17px}
+ table.stack thead{display:none}table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+ table.stack tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:6px 4px}
+ table.stack td{display:flex;justify-content:space-between;gap:14px;border:0;padding:3px 10px;text-align:right;white-space:normal}
+ table.stack td::before{content:attr(data-l);color:var(--muted);text-align:left;font-size:12px}
+ table.stack tr[hidden]{display:none}
+}
+@media(max-width:520px){.form,.line{grid-template-columns:minmax(0,1fr)}.line{border:1px solid var(--line);padding:8px;border-radius:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+ body{background:#fff}#side,#bottom,#toast,dialog,footer,.noprint{display:none!important}
+ #main{margin:0;padding:0;min-height:0}#view{animation:none}
+ .paper{border:0;box-shadow:none;padding:0;max-width:none;overflow:visible}
+ .paper thead{display:table-header-group}.paper tfoot{display:table-row-group}.paper tr{break-inside:avoid}
+ .paper .sum{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<style id="pagecss"></style>
+</head>
+<body>
+<aside id="side" class="noprint" aria-label="Main navigation"></aside>
+<main id="main">
+<div id="notice"></div>
+<div id="view"></div>
+<footer><b>Designed &amp; Developed by IPD MEDIA NETWORKS</b><br>Website: <a href="https://networks.ipdtamil.com" target="_blank" rel="noopener">https://networks.ipdtamil.com</a></footer>
+</main>
+<nav id="bottom" class="noprint" aria-label="Quick navigation"></nav>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Reseller360 needs JavaScript to run.</noscript>
+<script>
+'use strict';
+/* ===== CORE: constants, utilities (no DOM) ===== */
+const APP = { key: 'reseller360_business_data_v1', version: 1 };
+const CHANNELS = ['Offline Retail','WhatsApp','Instagram','Facebook','Own Website','Amazon','Flipkart','Meesho','Other Marketplaces','Other'];
+const ORDER_STATUS = ['Pending','Confirmed','Packed','Shipped','Delivered','Cancelled','Returned'];
+const SOLD_STATUS = ['Confirmed','Packed','Shipped','Delivered','Returned'];
+const PAY_STATUS = ['Paid','Partly Paid','Unpaid','Refunded'];
+const PAY_METHODS = ['Cash','UPI','Bank Transfer','Card','Cheque','Credit','Other'];
+const TRIP_CATS = ['Fuel','Bus / Train Fare','Auto / Taxi','Parking','Food During Purchase Trip','Loading & Unloading','Transport','Other Expenses'];
+const OPEX_CATS = ['Internet','Electricity','Mobile Recharge','Packaging Materials','Staff Salary','Rent','Software Subscription','Website Hosting','Domain Renewal','Business Travel','Office Expenses','Miscellaneous'];
+const FEE_TYPES = ['Marketplace Commission','Referral Fee','Closing Fee','Payment Gateway Charge','Collection Fee','Platform Subscription','Listing Fee','Fulfilment Fee','Other Platform Charge'];
+const PAYMENT_FEES = ['Payment Gateway Charge','Collection Fee'];
+const AD_PLATFORMS = ['Meta Ads (Facebook & Instagram)','Google Ads','YouTube Ads','Other Advertising Platform'];
+const PROVIDERS = ['India Post','DTDC','Delhivery','Blue Dart','Professional Couriers','Other Provider'];
+const SHIP_STATUS = ['Booked','In Transit','Delivered','Returned to Seller','Lost'];
+
+const uid = p => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const num = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : 0; };
+const r2 = v => { const n = Math.round((v + Math.sign(v) * 1e-9) * 100) / 100; return n === 0 ? 0 : n; };
+const sum = (a, f) => a.reduce((t, x, i) => t + (f ? f(x, i) : x), 0);
+const div = (a, b) => (Math.abs(b) > 1e-9 ? a / b : 0);
+const pad = n => String(n).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parseISO = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const today = () => iso(new Date());
+const addDays = (s, n) => { const d = parseISO(s); d.setDate(d.getDate() + n); return iso(d); };
+const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '') && iso(parseISO(s)) === s;
+
+function rangeFor(preset, from, to) {
+  const t = today(), d = parseISO(t), y = d.getFullYear(), m = d.getMonth();
+  switch (preset) {
+    case 'today': return [t, t];
+    case 'yesterday': return [addDays(t, -1), addDays(t, -1)];
+    case 'week': { const s = addDays(t, -((d.getDay() + 6) % 7)); return [s, addDays(s, 6)]; }
+    case 'month': return [iso(new Date(y, m, 1)), iso(new Date(y, m + 1, 0))];
+    case 'lastmonth': return [iso(new Date(y, m - 1, 1)), iso(new Date(y, m, 0))];
+    case 'year': return [y + '-01-01', y + '-12-31'];
+    case 'custom': return [from || '0000-01-01', to || '9999-12-31'];
+    default: return ['0000-01-01', '9999-12-31'];
+  }
+}
+const inRange = (date, r) => date >= r[0] && date <= r[1];
+
+/* ===== DATA MODEL, MIGRATIONS ===== */
+const COLLECTIONS = ['products','purchases','trips','tripExpenses','orders','shipments','fees','ads','adSpend','expenses','adjustments'];
+function emptyDB() {
+  const db = { schemaVersion: APP.version, meta: { created: new Date().toISOString(), updated: null, seq: {}, businessId: uid('biz') },
+    settings: { businessName: '', owner: '', phone: '', email: '', address: '', currency: 'INR', currencySymbol: '', dateFormat: 'DD MMM YYYY', theme: 'light', logo: '', allowNegative: false, lowStock: 5, feeRules: {}, customCategories: [] } };
+  COLLECTIONS.forEach(c => db[c] = []);
+  return db;
+}
+/* Add future upgrades as MIGRATIONS[fromVersion] = db => db (with schemaVersion bumped). */
+const MIGRATIONS = { 0: db => Object.assign(db, { schemaVersion: 1 }) };
+function migrate(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('This is not Reseller360 data.');
+  let db = raw, v = Number(db.schemaVersion || 0);
+  if (v > APP.version) throw new Error('This data was saved by a newer version of Reseller360.');
+  while (v < APP.version) { db = MIGRATIONS[v](db); v = db.schemaVersion; }
+  const base = emptyDB();
+  db.settings = Object.assign(base.settings, db.settings || {});
+  db.meta = Object.assign(base.meta, db.meta || {});
+  db.meta.seq = db.meta.seq || {};
+  COLLECTIONS.forEach(c => { if (db[c] == null) db[c] = []; if (!Array.isArray(db[c]) || db[c].some(x => !x || typeof x !== 'object')) throw new Error('The "' + c + '" list is damaged.'); });
+  ['purchases','orders'].forEach(c => db[c].forEach(x => { if (!Array.isArray(x.items)) throw new Error('A record in "' + c + '" has no items.'); }));
+  if (!['INR','MYR','USD','Other'].includes(db.settings.currency)) db.settings.currency = 'INR';
+  db.settings.customCategories = [].concat(db.settings.customCategories || []);
+  return db;
+}
+/* Ids come from imported files too, so restrict them to safe characters. */
+function safeIds(db) {
+  const ok = v => v == null || v === '' || /^[\w-]+$/.test(v);
+  COLLECTIONS.forEach(c => db[c].forEach(x => {
+    [x.id, x.productId, x.orderId, x.tripId, x.campaignId].concat((x.items || []).map(i => i.productId), (x.returns || []).map(i => i.productId))
+      .forEach(v => { if (!ok(v)) throw new Error('The file contains an invalid record id.'); });
+    if ((!['products','ads'].includes(c) || x.date !== undefined) && !isDate(x.date)) throw new Error('The file contains an invalid date in "' + c + '".');
+    if (x.image && !/^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(x.image)) x.image = '';
+  }));
+  if (db.settings.logo && !/^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(db.settings.logo)) db.settings.logo = '';
+  return db;
+}
+
+/* ===== STORAGE ADAPTER (swap this for an API adapter later) ===== */
+const LocalAdapter = {
+  read: () => localStorage.getItem(APP.key),
+  write: s => localStorage.setItem(APP.key, s),
+  keepCopy: s => localStorage.setItem(APP.key + '_unreadable_' + Date.now(), s)
+};
+
+/* ===== REPOSITORY: all CRUD goes through here ===== */
+const Repo = {
+  adapter: LocalAdapter, db: emptyDB(), locked: '', version: 0, _cache: null,
+  load(seedFn) {
+    let raw;
+    try { raw = this.adapter.read(); } catch (e) { this.locked = 'This browser is blocking local storage, so nothing can be saved. Open the file in Chrome, Edge or Firefox (not private mode).'; return; }
+    if (raw === null) { if (seedFn) { this.db = seedFn(); this.persist(this.db); } return; }
+    try { this.db = safeIds(migrate(JSON.parse(raw))); }
+    catch (e) { this.locked = 'Your saved data could not be read (' + e.message + '). It has NOT been changed. Saving is switched off until you restore a backup.'; this.raw = raw; }
+    this.version++;
+  },
+  persist(db) {
+    db.meta.updated = new Date().toISOString();
+    this.adapter.write(JSON.stringify(db));
+  },
+  /* Transaction: change a copy, check stock, save, and only then use it. */
+  tx(mutate, opts = {}) {
+    if (this.locked) throw new Error(this.locked);
+    const next = JSON.parse(JSON.stringify(this.db));
+    const result = mutate(next);
+    if (!next.settings.allowNegative && !opts.skipStockCheck) {
+      const before = simulate(this.db).shortages, after = simulate(next).shortages;
+      for (const id in after) if (after[id] > (before[id] || 0) + 1e-9) {
+        const p = next.products.find(x => x.id === id);
+        throw new Error('Not enough stock of "' + (p ? p.name : 'product') + '" (short by ' + r2(after[id] - (before[id] || 0)) + '). Check the quantity and date, add a purchase first, or allow negative stock in Settings.');
+      }
+    }
+    try { this.persist(next); }
+    catch (e) { throw new Error('Could not save: browser storage is full or blocked. Export a backup, then remove large product images.'); }
+    this.db = next; this.version++;
+    return result;
+  },
+  get(c, id) { return this.db[c].find(x => x.id === id); },
+  nextNo(db, prefix) { db.meta.seq[prefix] = (db.meta.seq[prefix] || 0) + 1; return prefix + '-' + String(db.meta.seq[prefix]).padStart(4, '0'); },
+  upsert(db, c, rec) {
+    const i = db[c].findIndex(x => x.id === rec.id);
+    if (i >= 0) db[c][i] = Object.assign({}, db[c][i], rec);
+    else { rec.id = rec.id || uid(c.slice(0, 3)); db[c].push(rec); }
+    return rec;
+  },
+  remove(db, c, id) { db[c] = db[c].filter(x => x.id !== id); }
+};
+
+/* ===== INVENTORY + COSTING ENGINE (FIFO) ===== */
+const orderTotals = o => {
+  const gross = sum(o.items, i => num(i.qty) * num(i.price));
+  const discount = Math.min(num(o.discount), gross);
+  return { gross, discount, net: gross - discount, ship: num(o.shipCollected), total: gross - discount + num(o.shipCollected), qty: sum(o.items, i => num(i.qty)) };
+};
+const purchaseTotal = p => sum(p.items, i => num(i.qty) * num(i.price));
+/* A "Returned" order with no itemised return is treated as fully returned and restocked. */
+function returnsOf(o) {
+  if (!SOLD_STATUS.includes(o.status)) return [];
+  const done = o.returns || [];
+  if (o.status !== 'Returned') return done;
+  const t = orderTotals(o), date = o.returnDate || o.date;
+  return done.concat(o.items.map((i, k) => { const qty = num(i.qty) - sum(done.filter(r => r.line === k), r => num(r.qty)); return { date, line: k, productId: i.productId, qty, refund: div(qty * num(i.price), t.gross) * t.net, restock: true }; }).filter(r => r.qty > 1e-9));
+}
+/* Landed cost: share each trip's expenses over the units (or value) bought on that trip. */
+function allocate(db) {
+  const extra = {}, unallocated = [];
+  const tripExp = {};
+  db.tripExpenses.forEach(e => (tripExp[e.tripId || ''] = tripExp[e.tripId || ''] || []).push(e));
+  Object.keys(tripExp).forEach(tid => {
+    const trip = db.trips.find(t => t.id === tid);
+    const lines = [];
+    if (trip) db.purchases.filter(p => p.tripId === tid).forEach(p => p.items.forEach((i, k) => lines.push({ key: p.id + ':' + k, qty: num(i.qty), value: num(i.qty) * num(i.price) })));
+    const totalQty = sum(lines, l => l.qty), totalVal = sum(lines, l => l.value);
+    if (!totalQty) { unallocated.push(...tripExp[tid]); return; }
+    const amt = sum(tripExp[tid], e => num(e.amount));
+    const byValue = trip.method === 'value' && totalVal > 0;
+    lines.forEach(l => extra[l.key] = (extra[l.key] || 0) + amt * (byValue ? l.value / totalVal : l.qty / totalQty));
+  });
+  return { extra, unallocated };
+}
+function simulate(db) {
+  const { extra, unallocated } = allocate(db);
+  const ev = [];
+  db.products.forEach(p => { if (num(p.openingStock) > 0) ev.push({ date: '0000-00-00', seq: 0, type: 'in', kind: 'opening', productId: p.id, qty: num(p.openingStock), base: num(p.openingCost || p.cost), extra: 0 }); });
+  db.purchases.forEach(p => p.items.forEach((i, k) => { const q = num(i.qty); if (q > 0) ev.push({ date: p.date, seq: 1, type: 'in', kind: 'purchase', productId: i.productId, qty: q, base: num(i.price), extra: (extra[p.id + ':' + k] || 0) / q }); }));
+  db.adjustments.forEach(a => { const q = num(a.qty); const p = db.products.find(x => x.id === a.productId);
+    if (q > 0) ev.push({ date: a.date, seq: 2, type: 'in', kind: 'adjust', productId: a.productId, qty: q, base: num(a.unitCost || (p && p.cost)), extra: 0 });
+    else if (q < 0) ev.push({ date: a.date, seq: 5, type: 'loss', productId: a.productId, qty: -q, adj: a }); });
+  db.orders.forEach(o => { if (!SOLD_STATUS.includes(o.status)) return;
+    o.items.forEach((i, k) => ev.push({ date: o.date, seq: 3, type: 'sale', productId: i.productId, qty: num(i.qty), order: o, line: k }));
+    returnsOf(o).forEach(r => ev.push({ date: r.date < o.date ? o.date : r.date, seq: 4, type: 'return', productId: r.productId, qty: num(r.qty), order: o, ret: r }));
+  });
+  ev.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.seq - b.seq);
+
+  const st = {}, shortages = {}, moves = [], consumed = {};
+  const S = id => st[id] || (st[id] = { layers: [], deficit: 0, opening: 0, purchased: 0, sold: 0, returned: 0, adjusted: 0 });
+  const fallback = id => { const p = db.products.find(x => x.id === id); return p ? num(p.cost) : 0; };
+  function put(s, layer, front) { /* incoming units first cover any negative stock */
+    const cover = Math.min(s.deficit, layer.qty); s.deficit -= cover; layer.qty -= cover;
+    if (layer.qty > 1e-9) front ? s.layers.unshift(layer) : s.layers.push(layer);
+  }
+  function take(s, id, qty) {
+    const out = [];
+    while (qty > 1e-9 && s.layers.length) {
+      const l = s.layers[0], n = Math.min(l.qty, qty);
+      out.push({ qty: n, base: l.base, extra: l.extra }); l.qty -= n; qty -= n;
+      if (l.qty <= 1e-9) s.layers.shift();
+    }
+    if (qty > 1e-9) { shortages[id] = (shortages[id] || 0) + qty; s.deficit += qty; out.push({ qty, base: fallback(id), extra: 0 }); }
+    return out;
+  }
+  const cost = parts => ({ base: sum(parts, x => x.qty * x.base), extra: sum(parts, x => x.qty * x.extra) });
+  ev.forEach(e => {
+    const s = S(e.productId);
+    if (e.type === 'in') { s[e.kind === 'opening' ? 'opening' : e.kind === 'adjust' ? 'adjusted' : 'purchased'] += e.qty; put(s, { qty: e.qty, base: e.base, extra: e.extra }); }
+    else if (e.type === 'loss') { s.adjusted -= e.qty; moves.push(Object.assign({ type: 'loss', date: e.date, productId: e.productId, qty: e.qty, adj: e.adj }, cost(take(s, e.productId, e.qty)))); }
+    else if (e.type === 'sale') { s.sold += e.qty; const parts = take(s, e.productId, e.qty); (consumed[e.order.id + ':' + e.line] = parts.map(x => Object.assign({}, x)));
+      moves.push(Object.assign({ type: 'sale', date: e.date, productId: e.productId, qty: e.qty, order: e.order, line: e.line }, cost(parts))); }
+    else if (e.type === 'return') {
+      s.returned += e.ret.restock ? e.qty : 0;
+      let q = e.qty; const back = [];
+      const lines = e.ret.line != null ? [e.ret.line] : e.order.items.map((i, k) => k).filter(k => e.order.items[k].productId === e.productId);
+      lines.forEach(k => { const parts = consumed[e.order.id + ':' + k] || []; while (q > 1e-9 && parts.length) { const p = parts[parts.length - 1], n = Math.min(p.qty, q); back.push({ qty: n, base: p.base, extra: p.extra }); p.qty -= n; q -= n; if (p.qty <= 1e-9) parts.pop(); } });
+      const c = cost(back);
+      if (e.ret.restock) back.forEach(b => put(s, Object.assign({}, b), true));
+      moves.push({ type: 'return', date: e.date, productId: e.productId, qty: e.qty, order: e.order, refund: num(e.ret.refund), restock: !!e.ret.restock, base: e.ret.restock ? c.base : 0, extra: e.ret.restock ? c.extra : 0 });
+    }
+  });
+  Object.keys(st).forEach(id => { const s = st[id];
+    s.available = s.opening + s.purchased - s.sold + s.returned + s.adjusted;
+    s.value = sum(s.layers, l => l.qty * (l.base + l.extra)) - s.deficit * fallback(id);
+    s.unitCost = s.available > 0 ? s.value / s.available : fallback(id);
+  });
+  return { stock: st, moves, shortages, unallocated, extra };
+}
+
+/* ===== LEDGER: one list of money events that every screen and report reads ===== */
+const COSTS = ['cogs','proc','fee','ads','ship','opex','loss'];
+function occurrences(x, until) {
+  if (!x.recurring || x.recurring === 'none') return [x.date];
+  const end = x.until && x.until < until ? x.until : until, out = [], start = parseISO(x.date);
+  for (let n = 0; n < 4000; n++) {
+    let d;
+    if (x.recurring === 'daily') d = addDays(x.date, n);
+    else if (x.recurring === 'weekly') d = addDays(x.date, n * 7);
+    else { const m = start.getMonth() + n, last = new Date(start.getFullYear(), m + 1, 0).getDate(); d = iso(new Date(start.getFullYear(), m, Math.min(start.getDate(), last))); }
+    if (d > end) break;
+    out.push(d);
+  }
+  return out;
+}
+function buildLedger(db) {
+  const sim = simulate(db), L = [];
+  const add = e => L.push(Object.assign({ date: '', kind: '', amount: 0, productId: '', channel: '', orderId: '' }, e));
+  const orderById = {}; db.orders.forEach(o => orderById[o.id] = o);
+  /* split an order-level amount over its lines by value (by quantity if value is zero) */
+  const split = (o, amount, e, channel) => {
+    const t = orderTotals(o);
+    o.items.forEach(i => add(Object.assign({}, e, { productId: i.productId, channel: channel || o.channel, orderId: o.id, amount: amount * (t.gross ? num(i.qty) * num(i.price) / t.gross : div(num(i.qty), t.qty)) })));
+  };
+  sim.moves.forEach(m => {
+    const o = m.order, base = { date: m.date, productId: m.productId, channel: o ? o.channel : '', orderId: o ? o.id : '' };
+    if (m.type === 'sale') {
+      const t = orderTotals(o), it = o.items[m.line], gross = num(it.qty) * num(it.price);
+      add(Object.assign({ kind: 'sale', amount: gross - div(gross, t.gross) * t.discount, qty: m.qty }, base));
+      add(Object.assign({ kind: 'cogs', amount: m.base }, base));
+      if (m.extra) add(Object.assign({ kind: 'proc', amount: m.extra }, base));
+    } else if (m.type === 'return') {
+      add(Object.assign({ kind: 'refund', amount: m.refund, qty: m.qty }, base));
+      if (m.base) add(Object.assign({ kind: 'cogs', amount: -m.base }, base));
+      if (m.extra) add(Object.assign({ kind: 'proc', amount: -m.extra }, base));
+    } else add(Object.assign({ kind: 'loss', amount: m.base + m.extra, note: m.adj.reason }, base));
+  });
+  db.orders.forEach(o => { if (SOLD_STATUS.includes(o.status) && num(o.shipCollected)) split(o, num(o.shipCollected), { date: o.date, kind: 'shipIn' }); });
+  sim.unallocated.forEach(e => add({ date: e.date, kind: 'proc', amount: num(e.amount), category: e.category, unallocated: true }));
+  db.fees.forEach(f => {
+    const o = orderById[f.orderId], channel = f.platform || (o && o.channel) || '';
+    const e = { date: f.date, kind: 'fee', feeType: f.type, category: f.type };
+    if (o && !f.productId) split(o, num(f.amount), e, channel);
+    else add(Object.assign(e, { amount: num(f.amount), productId: f.productId || '', channel, orderId: f.orderId || '' }));
+  });
+  db.shipments.forEach(s => {
+    const o = orderById[s.orderId], e = { date: s.date, kind: 'ship', category: s.provider };
+    if (o) split(o, num(s.actual), e); else { add(Object.assign(e, { amount: num(s.actual) })); if (num(s.collected)) add({ date: s.date, kind: 'shipIn', amount: num(s.collected) }); }
+  });
+  db.adSpend.forEach(a => { const c = db.ads.find(x => x.id === a.campaignId); add({ date: a.date, kind: 'ads', amount: num(a.amount), category: c ? c.platform : 'Advertising', campaignId: a.campaignId }); });
+  const t = today();
+  db.expenses.forEach(x => occurrences(x, t).forEach(d => add({ date: d, kind: 'opex', amount: num(x.amount), category: x.category })));
+  return { entries: L, sim };
+}
+function derived() {
+  const k = Repo.version + '|' + today();
+  if (!Repo._cache || Repo._cache.k !== k) Repo._cache = Object.assign({ k }, buildLedger(Repo.db));
+  return Repo._cache;
+}
+function summarize(entries) {
+  const t = { sale: 0, refund: 0, shipIn: 0, cogs: 0, proc: 0, fee: 0, payFee: 0, ads: 0, ship: 0, opex: 0, loss: 0, unitsSold: 0, unitsReturned: 0 };
+  const orders = new Set();
+  entries.forEach(e => {
+    t[e.kind] += e.amount;
+    if (e.kind === 'sale') { t.unitsSold += e.qty; orders.add(e.orderId); }
+    if (e.kind === 'refund') t.unitsReturned += e.qty;
+    if (e.kind === 'fee' && PAYMENT_FEES.includes(e.feeType)) t.payFee += e.amount;
+  });
+  t.productSales = t.sale - t.refund;
+  t.revenue = t.productSales + t.shipIn;
+  t.gross = t.productSales - t.cogs;
+  t.expenses = t.proc + t.fee + t.ads + t.ship + t.opex + t.loss;
+  t.net = t.gross + t.shipIn - t.expenses;
+  t.margin = div(t.net, t.revenue) * 100;
+  t.orders = orders.size;
+  return t;
+}
+const groupBy = (arr, f) => arr.reduce((m, x) => { const k = f(x); (m[k] = m[k] || []).push(x); return m; }, {});
+
+/* Fee rules are entered by the user per platform: {type, pct, fixed} */
+function autoFees(db, order) {
+  db.fees = db.fees.filter(f => !(f.auto && f.orderId === order.id));
+  if (!order.autoFees || !SOLD_STATUS.includes(order.status)) return;
+  const t = orderTotals(order);
+  (db.settings.feeRules[order.channel] || []).forEach(r => {
+    const amount = r2(t.total * num(r.pct) / 100 + num(r.fixed));
+    if (amount > 0) db.fees.push({ id: uid('fee'), auto: true, demo: order.demo, date: order.date, platform: order.channel, type: r.type, orderId: order.id, productId: '', amount, desc: num(r.pct) + '% of order' + (num(r.fixed) ? ' + fixed charge' : '') });
+  });
+}
+
+/* ===== SAMPLE DATA (every record flagged demo:true) ===== */
+function seedDemo() {
+  const db = emptyDB(); db.settings.businessName = 'My Reseller Business';
+  const t = today(), D = n => addDays(t, -n), add = (c, o) => { o.demo = true; o.id = o.id || uid(c.slice(0, 3)); db[c].push(o); return o; };
+  const P = [['Cotton Kurti','KUR-01','Clothing',280,549],['Silk Saree','SAR-01','Clothing',850,1450],['Steel Water Bottle','BOT-01','Home',160,329],['Wireless Earbuds','EAR-01','Electronics',520,899],['Jewellery Set','JWL-01','Accessories',210,499],['Phone Case','CAS-01','Electronics',60,149]]
+    .map(a => add('products', { name: a[0], sku: a[1], category: a[2], cost: a[3], price: a[4], platform: 'WhatsApp', status: 'Active', description: '', notes: 'Sample product', openingStock: 0 }));
+  const trip = (n, label, method, items, exps) => {
+    const tr = add('trips', { no: Repo.nextNo(db, 'TRIP'), date: D(n), label, method });
+    add('purchases', { no: Repo.nextNo(db, 'PUR'), date: D(n), supplier: label, tripId: tr.id, items: items.map(x => ({ productId: P[x[0]].id, qty: x[1], price: x[2] })), payStatus: 'Paid', payMethod: 'UPI', invoice: '', notes: '' });
+    exps.forEach(x => add('tripExpenses', { date: D(n), tripId: tr.id, category: x[0], amount: x[1], desc: '' }));
+  };
+  trip(75, 'City Wholesale Market', 'value', [[0,30,280],[1,12,850],[2,25,160]], [['Fuel',420],['Parking',60],['Loading & Unloading',150]]);
+  trip(40, 'Gandhi Road Traders', 'units', [[3,15,520],[4,25,210],[5,50,60]], [['Bus / Train Fare',240],['Food During Purchase Trip',180]]);
+  trip(12, 'City Wholesale Market', 'value', [[0,20,300],[2,15,170]], [['Auto / Taxi',300]]);
+  const chans = ['WhatsApp','Instagram','Offline Retail','Meesho','Amazon','Own Website','Facebook'];
+  for (let i = 0; i < 46; i++) {
+    const day = i < 4 ? 0 : Math.round(38 - (i - 4) * 0.9), pi = [0,3,4,5,2,0,1,4,5][i % 9], p = P[pi], ch = chans[(i * 3) % 7];
+    const o = add('orders', { no: Repo.nextNo(db, 'ORD'), date: D(Math.max(0, day)), channel: ch, status: i === 17 ? 'Cancelled' : i === 23 ? 'Returned' : i < 2 ? 'Confirmed' : 'Delivered', payStatus: 'Paid', customer: '', items: [{ productId: p.id, qty: pi === 5 ? 2 : 1, price: p.price }], discount: i % 7 === 0 ? 20 : 0, shipCollected: ch === 'Offline Retail' ? 0 : 50, notes: '' });
+    if (i % 11 === 5) o.items.push({ productId: P[5].id, qty: 1, price: 149 });
+    if (ch !== 'Offline Retail' && o.status !== 'Cancelled') add('shipments', { date: o.date, orderId: o.id, provider: PROVIDERS[i % 4], cost: 55, actual: 55, status: 'Delivered' });
+    if ((ch === 'Amazon' || ch === 'Meesho') && o.status !== 'Cancelled') add('fees', { date: o.date, platform: ch, type: 'Marketplace Commission', orderId: o.id, productId: '', amount: r2(p.price * 0.1), desc: 'Sample fee' });
+  }
+  const c = add('ads', { platform: AD_PLATFORMS[0], name: 'Festive Offer', start: D(20), end: D(6), budget: 100, orders: 9, revenue: 5200, notes: 'Sample campaign' });
+  for (let n = 20; n >= 6; n--) add('adSpend', { campaignId: c.id, date: D(n), amount: 70 + (n % 4) * 10 });
+  [['Internet',599,35],['Packaging Materials',450,28],['Mobile Recharge',299,21],['Rent',1500,30]].forEach(x => add('expenses', { date: D(x[2]), category: x[0], amount: x[1], desc: 'Sample', recurring: 'none' }));
+  return db;
+}
+function clearDemo(db) {
+  const real = x => !x.demo;
+  /* keep sample items that your own records depend on */
+  const usedP = new Set(), usedT = new Set(), usedO = new Set(), usedC = new Set();
+  db.purchases.filter(real).forEach(x => { x.items.forEach(i => usedP.add(i.productId)); usedT.add(x.tripId); });
+  db.orders.filter(real).forEach(x => x.items.forEach(i => usedP.add(i.productId)));
+  db.adjustments.filter(real).forEach(x => usedP.add(x.productId));
+  db.tripExpenses.filter(real).forEach(x => usedT.add(x.tripId));
+  db.shipments.concat(db.fees).filter(real).forEach(x => { usedO.add(x.orderId); usedP.add(x.productId); });
+  db.adSpend.filter(real).forEach(x => usedC.add(x.campaignId));
+  db.orders.forEach(o => { if (usedO.has(o.id)) { delete o.demo; o.items.forEach(i => usedP.add(i.productId)); } });
+  db.products.forEach(p => { if (usedP.has(p.id)) delete p.demo; });
+  db.trips.forEach(p => { if (usedT.has(p.id)) delete p.demo; });
+  db.ads.forEach(p => { if (usedC.has(p.id)) delete p.demo; });
+  COLLECTIONS.forEach(c => db[c] = db[c].filter(real));
+  if (!COLLECTIONS.some(c => db[c].length)) db.meta.seq = {};
+  if (db.settings.businessName === 'My Reseller Business') db.settings.businessName = '';
+}
+
+/* ===== UI HELPERS ===== */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const S = () => Repo.db.settings;
+function money(v) {
+  const s = S(), n = r2(v || 0);
+  if (s.currency === 'Other') return (n < 0 ? '-' : '') + (s.currencySymbol || '¤') + Math.abs(n).toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return new Intl.NumberFormat({ INR: 'en-IN', MYR: 'en-MY', USD: 'en-US' }[s.currency] || 'en-IN', { style: 'currency', currency: s.currency }).format(n);
+}
+const qtyf = v => String(r2(v || 0));
+const pct = v => (Number.isFinite(v) ? v.toFixed(1) : '0.0') + '%';
+function fdate(s) {
+  if (!isDate(s)) return '';
+  const [y, m, d] = s.split('-'), mon = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1];
+  return { 'DD/MM/YYYY': `${d}/${m}/${y}`, 'MM/DD/YYYY': `${m}/${d}/${y}`, 'YYYY-MM-DD': s }[S().dateFormat] || `${d} ${mon} ${y}`;
+}
+const pname = id => { const p = Repo.get('products', id); return p ? p.name : id ? 'Deleted product' : 'Not linked to a product'; };
+function toast(msg, err) {
+  const d = document.createElement('div'); d.textContent = msg; if (err) d.className = 'e';
+  $('#toast').appendChild(d); setTimeout(() => d.remove(), err ? 7000 : 3000);
+}
+/* Save through the repository, then redraw. Returns true on success. */
+function commit(mutate, msg, opts) {
+  try { Repo.tx(mutate, opts); } catch (e) { toast(e.message, true); return e.message; }
+  if (msg) toast(msg);
+  render();
+  return true;
+}
+const tone = v => v < 0 ? 'bad' : 'ok';
+const tag = (t, c = '') => `<span class="tag ${c}">${esc(t)}</span>`;
+const btn = (label, act, id = '', cls = 'link') => `<button type="button" class="${cls}" data-act="${act}" data-id="${esc(id)}">${label}</button>`;
+const opts = (list, sel) => list.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}"${String(v) === String(sel) ? ' selected' : ''}>${esc(l)}</option>`; }).join('');
+const productOpts = sel => [['', 'Choose product…']].concat(Repo.db.products.filter(p => p.status !== 'Inactive' || p.id === sel).sort((a, b) => a.name.localeCompare(b.name)).map(p => [p.id, p.name + (p.sku ? ' (' + p.sku + ')' : '')]));
+const orderOpts = () => [['', 'Not linked to an order']].concat(Repo.db.orders.slice().sort((a, b) => b.date.localeCompare(a.date)).map(o => [o.id, o.no + ' · ' + fdate(o.date) + ' · ' + o.channel]));
+
+/* table: cols = [{h, v:(row)=>html, n:numeric, f:footer html}] */
+function table(cols, rows, o = {}) {
+  if (!rows.length) return `<div class="empty">${o.empty || 'Nothing here yet.'}</div>`;
+  const foot = cols.some(c => c.f !== undefined) ? `<tfoot><tr>${cols.map(c => `<td data-l="${esc(c.h)}" class="${c.n ? 'n' : ''}">${c.f === undefined ? '' : c.f}</td>`).join('')}</tr></tfoot>` : '';
+  return `<div class="tablewrap"><table class="stack"><thead><tr>${cols.map(c => `<th class="${c.n ? 'n' : ''}">${c.h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => {
+    const attrs = o.attrs ? Object.entries(o.attrs(r)).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ') : '';
+    return `<tr ${attrs}>${cols.map(c => `<td data-l="${esc(c.h)}" class="${c.n ? 'n' : ''}"><div>${c.v(r)}</div></td>`).join('')}</tr>`;
+  }).join('')}</tbody>${foot}</table></div>`;
+}
+/* search box and dropdown filters work on row data-* attributes */
+const searchBar = (filters = '') => `<div class="bar filters"><input type="search" data-f="search" placeholder="Search…" aria-label="Search">${filters}</div>`;
+const filterSel = (key, label, list) => `<select data-f="${key}" aria-label="${label}">${opts([['', 'All ' + label]].concat(list), '')}</select>`;
+function applyFilters(bar) {
+  const scope = bar.closest('.card');
+  $$('tbody tr', scope).forEach(tr => {
+    tr.hidden = !$$('[data-f]', bar).every(f => { const v = f.value.toLowerCase(); if (!v) return true; const d = (tr.dataset[f.dataset.f] || '').toLowerCase(); return f.dataset.f === 'search' ? d.includes(v) : d === v; });
+  });
+}
+
+/* ===== MODAL FORMS ===== */
+function fieldHTML(f, v) {
+  const req = f.required ? ' required' : '', cls = f.full || f.type === 'textarea' ? 'full' : '', val = v == null ? '' : v;
+  const hint = f.hint ? `<span class="small">${f.hint}</span>` : '';
+  if (f.type === 'html') return `<div class="full">${f.html}</div>`;
+  if (f.type === 'checkbox') return `<label class="${cls}"><input type="checkbox" name="${f.k}"${val ? ' checked' : ''}>${f.label} ${hint}</label>`;
+  let input;
+  if (f.type === 'select') input = `<select name="${f.k}"${req}>${opts(f.options, val)}</select>`;
+  else if (f.type === 'textarea') input = `<textarea name="${f.k}" rows="2"${req}>${esc(val)}</textarea>`;
+  else if (f.type === 'image') input = `<input type="file" name="${f.k}" accept="image/png,image/jpeg,image/gif,image/webp">${val ? '<span class="small">An image is saved. Choose a file to replace it.</span>' : ''}`;
+  else input = `<input type="${f.type || 'text'}" name="${f.k}" value="${esc(val)}"${req}${f.type === 'number' ? ` step="any" inputmode="decimal" min="${f.min == null ? 0 : f.min}"` : ''}${f.list ? ` list="dl_${f.k}"` : ''}>` + (f.list ? `<datalist id="dl_${f.k}">${opts(f.list)}</datalist>` : '');
+  return `<label class="${cls}">${f.label}${f.required ? ' *' : ''}${input}${hint}</label>`;
+}
+function readImage(file, max = 360) {
+  return new Promise((ok, no) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.max(1, img.width * k); c.height = Math.max(1, img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); ok(c.toDataURL('image/png').length < 150000 ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', .8)); };
+    img.onerror = () => no(new Error('That file is not a readable image.'));
+    img.src = url;
+  });
+}
+function lineRow(item, priceLabel) {
+  return `<div class="line"><label>Product *<select name="l_product" required>${opts(productOpts(item.productId), item.productId)}</select></label>
+  <label>Quantity *<input name="l_qty" type="number" step="any" min="0.01" required value="${esc(item.qty || 1)}"></label>
+  <label>${priceLabel} *<input name="l_price" type="number" step="any" min="0" required value="${esc(item.price == null ? '' : item.price)}"></label>
+  <button type="button" class="link bad" data-line="del">Remove</button></div>`;
+}
+/* cfg: {title, fields, values, lines:{items, priceLabel, priceKey}, onSave(values, items) -> true | message, onOpen(form)} */
+function openForm(cfg) {
+  const d = $('#dlg'), v = cfg.values || {}, L = cfg.lines;
+  d.innerHTML = `<form novalidate><h2>${cfg.title}</h2><div class="form">${cfg.fields.map(f => fieldHTML(f, v[f.k])).join('')}</div>
+  ${L ? `<div class="lines">${(L.items.length ? L.items : [{}]).map(i => lineRow(i, L.priceLabel)).join('')}</div><button type="button" data-line="add">+ Add another product</button><p class="small muted" id="lineTotal"></p>` : ''}
+  <div class="err" role="alert"></div><div class="actions"><button type="button" data-line="cancel">Cancel</button><button type="submit" class="pri">${cfg.saveLabel || 'Save'}</button></div></form>`;
+  const form = $('form', d);
+  const items = () => $$('.line', form).map(r => ({ productId: $('[name=l_product]', r).value, qty: num($('[name=l_qty]', r).value), price: num($('[name=l_price]', r).value) }));
+  const total = () => { if (L) $('#lineTotal', form).textContent = 'Items total: ' + money(sum(items(), i => i.qty * i.price)) + ' (quantity × price)'; };
+  form.addEventListener('click', e => {
+    const a = e.target.dataset.line;
+    if (a === 'cancel') d.close();
+    if (a === 'add') { $('.lines', form).insertAdjacentHTML('beforeend', lineRow({}, L.priceLabel)); $('.line:last-child select', form).focus(); }
+    if (a === 'del') { if ($$('.line', form).length > 1) e.target.closest('.line').remove(); total(); }
+  });
+  form.addEventListener('change', e => {
+    if (e.target.name === 'l_product') { const p = Repo.get('products', e.target.value); if (p) $('[name=l_price]', e.target.closest('.line')).value = p[L.priceKey] || 0; }
+    total();
+  });
+  form.addEventListener('input', total);
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const err = $('.err', form); err.textContent = '';
+    const bad = $$('input,select,textarea', form).find(x => !x.checkValidity());
+    if (bad) { bad.focus(); err.textContent = (bad.closest('label').firstChild.textContent || 'This field').replace('*', '').trim() + ': ' + bad.validationMessage; return; }
+    const out = {};
+    try {
+      for (const f of cfg.fields) {
+        if (f.type === 'html') continue;
+        const el = form.elements[f.k];
+        if (f.type === 'checkbox') out[f.k] = el.checked;
+        else if (f.type === 'image') out[f.k] = el.files[0] ? await readImage(el.files[0]) : (v[f.k] || '');
+        else if (f.type === 'number') out[f.k] = num(el.value);
+        else out[f.k] = el.value.trim();
+        if (f.required && out[f.k] === '') throw new Error(f.label + ' is required.');
+        if (f.type === 'date' && out[f.k] && !isDate(out[f.k])) throw new Error(f.label + ' is not a valid date.');
+      }
+      const res = cfg.onSave(out, L ? items() : null);
+      if (res === true || res === undefined) d.close(); else err.textContent = res;
+    } catch (ex) { err.textContent = ex.message; }
+  });
+  d.showModal(); total();
+  if (cfg.onOpen) cfg.onOpen(form);
+}
+function confirmBox(title, text, yes, word) {
+  const d = $('#dlg');
+  d.innerHTML = `<form method="dialog"><h2>${title}</h2><p>${text}</p>${word ? `<label>Type ${word} to confirm<input id="word" autocomplete="off"></label>` : ''}
+  <div class="actions"><button value="no">Cancel</button><button type="button" class="pri" id="yes">Yes, continue</button></div></form>`;
+  $('#yes', d).onclick = () => { if (word && $('#word', d).value !== word) { $('#word', d).focus(); return; } d.close(); yes(); };
+  d.showModal();
+}
+function download(name, text, type) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function toCSV(header, rows) {
+  const cell = v => { let s = String(v == null ? '' : v); if (typeof v !== 'number' && /^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  return '\ufeff' + [header].concat(rows).map(r => r.map(cell).join(',')).join('\r\n');
+}
+
+/* ===== CHARTS (inline SVG, no libraries) ===== */
+const PALETTE = ['#4A9EEB','#f0a44b','#3fae7c','#c96a6a','#8d7fd6','#42b3c2','#b7a23e','#8a96a8'];
+const short = v => { const a = Math.abs(v); return (v < 0 ? '-' : '') + (a >= 1e5 && S().currency === 'INR' ? r2(a / 1e5) + 'L' : a >= 1000 ? Math.round(a / 100) / 10 + 'k' : Math.round(a)); };
+function xyChart(labels, series, line) {
+  if (!labels.length || series.every(s => s.values.every(v => !v))) return '<div class="empty">No data for this period.</div>';
+  const W = 600, H = 230, L = 46, B = 24, T = 10, R = 16, all = series.flatMap(s => s.values);
+  const hi = Math.max(0, ...all), lo = Math.min(0, ...all), span = hi - lo || 1;
+  const y = v => T + (hi - v) / span * (H - T - B), step = (W - L - R) / labels.length, every = Math.ceil(labels.length / 8);
+  let g = [0, .25, .5, .75, 1].map(k => { const v = lo + span * k; return `<line class="g" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${short(v)}</text>`; }).join('');
+  g += labels.map((l, i) => i % every ? '' : `<text x="${L + step * (i + .5)}" y="${H - 6}" text-anchor="middle">${esc(l)}</text>`).join('');
+  series.forEach((s, k) => {
+    const tip = i => `<title>${esc(labels[i])} · ${esc(s.name)}: ${esc(money(s.values[i]))}</title>`;
+    if (line) {
+      g += `<path class="l" stroke="${s.color}" d="${s.values.map((v, i) => (i ? 'L' : 'M') + (L + step * (i + .5)) + ' ' + y(v)).join('')}"/>`;
+      g += s.values.map((v, i) => `<circle cx="${L + step * (i + .5)}" cy="${y(v)}" r="${labels.length > 40 ? 1.5 : 3}" fill="${s.color}">${tip(i)}</circle>`).join('');
+    } else {
+      const w = Math.min(22, step * .8 / series.length), off = (step - w * series.length) / 2;
+      g += s.values.map((v, i) => `<rect class="b" rx="2" x="${L + step * i + off + w * k}" width="${Math.max(1, w - 1)}" y="${Math.min(y(v), y(0))}" height="${Math.abs(y(v) - y(0))}" fill="${s.color}">${tip(i)}</rect>`).join('');
+    }
+  });
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${g}</svg>` + (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>` : '');
+}
+function hbars(items, fmt = money) {
+  items = items.filter(i => i[1] > 0);
+  if (!items.length) return '<div class="empty">No data for this period.</div>';
+  const max = Math.max(...items.map(i => i[1]));
+  return items.map((i, k) => `<div class="hb"><div><span>${esc(i[0])}</span><b>${fmt(i[1])}</b></div><div class="prog"><i style="width:${i[1] / max * 100}%;background:${PALETTE[k % PALETTE.length]}"></i></div></div>`).join('');
+}
+/* group entries into day / week / month / year buckets */
+function bucketKey(date, unit) {
+  if (unit === 'week') { const d = parseISO(date); return addDays(date, -((d.getDay() + 6) % 7)); }
+  return unit === 'month' ? date.slice(0, 7) : unit === 'year' ? date.slice(0, 4) : date;
+}
+function bucketLabel(k, unit) {
+  if (unit === 'year') return k;
+  const m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  if (unit === 'month') return m[k.slice(5) - 1] + ' ' + k.slice(2, 4);
+  return +k.slice(8) + ' ' + m[k.slice(5, 7) - 1];
+}
+function series(entries, unit) {
+  const g = groupBy(entries, e => bucketKey(e.date, unit));
+  return Object.keys(g).sort().map(k => Object.assign({ key: k, label: bucketLabel(k, unit) }, summarize(g[k])));
+}
+
+/* ===== PAGES ===== */
+const state = { preset: 'month', from: '', to: '', tab: {}, report: { type: 'monthly', preset: 'month', from: '', to: '', orient: 'portrait' } };
+const PRESETS = [['today','Today'],['yesterday','Yesterday'],['week','This Week'],['month','This Month'],['lastmonth','Last Month'],['year','This Year'],['custom','Custom Date Range'],['all','All Time']];
+const range = () => rangeFor(state.preset, state.from, state.to);
+const inPeriod = (list, r = range()) => list.filter(x => inRange(x.date, r));
+const byDate = list => list.slice().sort((a, b) => b.date.localeCompare(a.date) || String(b.no || '').localeCompare(String(a.no || '')));
+const head = (title, sub, actions = '') => `<div class="head"><h1>${title}</h1><div class="bar noprint" style="margin:0">${actions}</div></div><div class="sub">${sub}</div>`;
+const periodBar = (obj = state) => `<div class="bar noprint"><select data-period="preset" aria-label="Period">${opts(PRESETS, obj.preset)}</select>${obj.preset === 'custom' ? `<input type="date" data-period="from" value="${esc(obj.from)}" aria-label="From date"><input type="date" data-period="to" value="${esc(obj.to)}" aria-label="To date">` : ''}</div>`;
+const tabs = (page, list) => { const cur = state.tab[page] || list[0][0]; return [cur, `<div class="bar noprint">${list.map(t => btn(t[1], 'tab', page + ':' + t[0], t[0] === cur ? 'on' : '')).join('')}</div>`]; };
+const card = (title, body, extra = '') => `<section class="card" ${extra}>${title ? `<h2>${title}</h2>` : ''}${body}</section>`;
+const kpi = (label, value, isMoney = true, cls = '', tip = '') => `<div class="card kpi ${cls}" title="${esc(tip)}"><span>${label}</span><b data-count="${value}" data-money="${isMoney ? 1 : ''}">${isMoney ? money(value) : qtyf(value)}</b></div>`;
+
+/* per-product figures for a period */
+function productStats(r = range()) {
+  const { entries, sim } = derived(), inP = inPeriod(entries, r), g = groupBy(inP.filter(e => e.productId), e => e.productId);
+  const purch = {};
+  inPeriod(Repo.db.purchases, r).forEach(p => p.items.forEach((i, k) => { const x = purch[i.productId] || (purch[i.productId] = { q: 0, v: 0 }); x.q += num(i.qty); x.v += num(i.qty) * num(i.price) + (sim.extra[p.id + ':' + k] || 0); }));
+  return Repo.db.products.map(p => {
+    const t = summarize(g[p.id] || []), pu = purch[p.id] || { q: 0, v: 0 };
+    return { p, t, bought: pu.q, avgCost: pu.q ? pu.v / pu.q : (sim.stock[p.id] || {}).unitCost || num(p.cost), sold: t.unitsSold, netUnits: t.unitsSold - t.unitsReturned,
+      avgPrice: div(t.sale, t.unitsSold), revenue: t.revenue, cost: t.cogs + t.expenses, net: t.net, margin: t.margin };
+  });
+}
+function platformStats(entries) {
+  const g = groupBy(entries.filter(e => e.channel), e => e.channel);
+  return Object.keys(g).map(k => Object.assign({ name: k }, summarize(g[k]))).sort((a, b) => b.revenue - a.revenue);
+}
+function expenseBreakdown(t) {
+  return [['Buying trips (procurement)', t.proc], ['Marketplace & payment fees', t.fee], ['Advertising', t.ads], ['Shipping', t.ship], ['Operating expenses', t.opex], ['Stock losses', t.loss]].sort((a, b) => b[1] - a[1]);
+}
+function calcHTML(t) {
+  const row = (l, v, cls = '') => `<div class="${cls}"><span>${l}</span><span>${money(v)}</span></div>`;
+  return `<div class="calc">${row('Product sales, after discounts', t.sale)}${row('− Refunds for returns', -t.refund)}${row('− Purchase cost of the items sold', -t.cogs)}${row('= Gross profit', t.gross, 't')}
+  ${row('+ Shipping charges collected from customers', t.shipIn)}${row('− Buying-trip costs on items sold (and trips with no purchase)', -t.proc)}${row('− Marketplace fees', -(t.fee - t.payFee))}${row('− Payment gateway and collection fees', -t.payFee)}${row('− Advertising', -t.ads)}${row('− Shipping you paid', -t.ship)}${row('− Operating expenses', -t.opex)}${row('− Stock losses (damaged or missing)', -t.loss)}${row('= Net profit', t.net, 't ' + tone(t.net))}
+  <div><span>Profit margin (net profit ÷ sales including shipping)</span><span>${pct(t.margin)}</span></div></div>
+  <p class="small muted" style="margin-top:10px">Stock you have bought but not yet sold is not counted as a cost. It stays in inventory value until it sells (oldest stock is used first). Buying-trip costs are added to the cost of the items bought on that trip, so they are counted only once. Pending and Cancelled orders are left out.</p>`;
+}
+
+const Pages = {};
+Pages.dashboard = () => {
+  const r = range(), { entries, sim } = derived(), E = inPeriod(entries, r), t = summarize(E);
+  const stats = productStats(r), stockValue = sum(Object.values(sim.stock), s => s.value);
+  const bought = sum(inPeriod(Repo.db.purchases, r), purchaseTotal);
+  const orders = inPeriod(Repo.db.orders, r), done = orders.filter(o => o.status === 'Delivered').length;
+  const dates = E.map(e => e.date).sort(), span = dates.length ? (parseISO(dates[dates.length - 1]) - parseISO(dates[0])) / 864e5 : 0;
+  const unit = span > 400 ? 'year' : span > 62 ? 'month' : span > 31 ? 'week' : 'day', S1 = series(E, unit);
+  const months = series(entries.filter(e => e.date >= iso(new Date(new Date().getFullYear(), new Date().getMonth() - 11, 1))), 'month');
+  const sold = stats.filter(s => s.sold > 0), best = sold.slice().sort((a, b) => b.net - a.net)[0];
+  const top = expenseBreakdown(t)[0];
+  const low = sold.filter(s => s.margin < 15), unsold = stats.filter(s => s.p.status !== 'Inactive' && !s.sold);
+  const lowStock = Repo.db.products.filter(p => p.status !== 'Inactive').map(p => ({ p, a: (sim.stock[p.id] || {}).available || 0 })).filter(x => x.a <= num(x.p.lowStock || S().lowStock));
+  const names = a => a.slice(0, 5).map(s => esc(s.p.name)).join(', ') + (a.length > 5 ? ` and ${a.length - 5} more` : '');
+  const insight = (l, v) => `<div><span class="muted">${l}</span><span style="text-align:right">${v}</span></div>`;
+  return head('Dashboard', 'How your business is doing for the chosen period.', btn('+ Quick sale', 'goto', 'sales', 'pri') + btn('+ Purchase', 'purchase-new', '', '')) + periodBar() +
+  `<div class="grid">${kpi('Net Profit', t.net, true, 'hero', 'What you really earned after all costs')}${kpi('Total Sales Revenue', t.revenue, true, '', 'Sales after discounts and refunds, plus shipping collected')}${kpi('Gross Profit', t.gross, true, '', 'Product sales minus what those products cost you')}${kpi('Total Purchase Cost', bought, true, '', 'Stock bought in this period')}${kpi('Total Expenses', t.expenses, true, '', 'Trips, fees, ads, shipping, operating costs and losses')}
+  ${kpi('Marketplace Charges', t.fee)}${kpi('Advertising Expenses', t.ads)}${kpi('Shipping Expenses', t.ship)}${kpi('Total Orders', t.orders, false)}${kpi('Products Sold', t.unitsSold - t.unitsReturned, false, '', 'Units sold minus units returned')}${kpi('Current Inventory Value', stockValue, true, '', 'Landed cost of stock on hand today')}</div>
+  <div class="two">${card('Business insights', `<div class="calc">
+    ${insight('Most profitable product', best ? `${esc(best.p.name)} · <b class="${tone(best.net)}">${money(best.net)}</b>` : 'No sales yet')}
+    ${insight('Highest expense', top[1] > 0 ? `${esc(top[0])} · ${money(top[1])}` : 'No expenses yet')}
+    ${insight('Orders delivered', done + ' of ' + orders.filter(o => o.status !== 'Cancelled').length)}
+    ${insight('Average profit per order', money(div(t.net, t.orders)))}
+    ${insight('Profit margin', `<b class="${tone(t.margin)}">${pct(t.margin)}</b>`)}
+    ${insight('Low-margin products (under 15%)', low.length ? names(low) : 'None')}
+    ${insight('Products with no sales', unsold.length ? names(unsold) : 'None')}</div>`)}
+  ${card('Low stock', lowStock.length ? table([{ h: 'Product', v: x => esc(x.p.name) }, { h: 'Left', n: 1, v: x => tag(qtyf(x.a), x.a <= 0 ? 'bad' : 'warn') }], lowStock.slice(0, 8)) : '<div class="empty">All products are well stocked.</div>')}</div>
+  <div class="two">${card('Sales vs Expenses', xyChart(S1.map(x => x.label), [{ name: 'Sales', color: PALETTE[0], values: S1.map(x => x.revenue) }, { name: 'Costs and expenses', color: PALETTE[1], values: S1.map(x => x.cogs + x.expenses) }]))}
+  ${card({ day: 'Daily', week: 'Weekly', month: 'Monthly', year: 'Yearly' }[unit] + ' Net Profit', xyChart(S1.map(x => x.label), [{ name: 'Net profit', color: PALETTE[2], values: S1.map(x => x.net) }], true))}
+  ${card('Monthly Revenue Trend (last 12 months)', xyChart(months.map(x => x.label), [{ name: 'Revenue', color: PALETTE[0], values: months.map(x => x.revenue) }]))}
+  ${card('Best-Selling Products (units)', hbars(sold.sort((a, b) => b.netUnits - a.netUnits).slice(0, 6).map(s => [s.p.name, s.netUnits]), qtyf))}
+  ${card('Expense Breakdown', hbars(expenseBreakdown(t)))}
+  ${card('Sales Channel Performance (revenue)', hbars(platformStats(E).map(x => [x.name, x.revenue])))}</div>
+  ${card('How net profit was calculated', calcHTML(t))}`;
+};
+
+Pages.products = () => {
+  const [tab, bar] = tabs('products', [['list','Catalogue'],['stock','Inventory'],['adj','Stock adjustments']]);
+  const { sim } = derived(), P = Repo.db.products, st = id => sim.stock[id] || { opening: 0, purchased: 0, sold: 0, returned: 0, adjusted: 0, available: 0, value: 0, unitCost: 0 };
+  const cats = [...new Set(P.map(p => p.category).filter(Boolean))].sort();
+  const filters = searchBar(filterSel('category', 'categories', cats));
+  const attrs = p => ({ search: [p.name, p.sku, p.category].join(' '), category: p.category || '' });
+  const name = p => (p.image ? `<img class="thumb" src="${p.image}" alt="">` : '') + `<b>${esc(p.name)}</b><br><span class="small muted">${esc(p.sku)}</span>`;
+  const empty = 'No products yet. Choose “Add product” to register what you sell.';
+  let body;
+  if (tab === 'list') body = filters + table([
+    { h: 'Product', v: p => name(p) }, { h: 'Category', v: p => esc(p.category) }, { h: 'Wholesale price', n: 1, v: p => money(p.cost) }, { h: 'Selling price', n: 1, v: p => money(p.price) },
+    { h: 'In stock', n: 1, v: p => qtyf(st(p.id).available) }, { h: 'Status', v: p => tag(p.status || 'Active', p.status === 'Inactive' ? 'warn' : 'ok') },
+    { h: 'Actions', v: p => btn('Details', 'product-view', p.id) + btn('Edit', 'product-edit', p.id) + btn('Delete', 'product-del', p.id, 'link bad') }], P, { attrs, empty });
+  else if (tab === 'stock') body = filters + `<p class="small muted">Available = Opening + Purchased − Sold + Returned ± Adjustments</p>` + table([
+    { h: 'Product', v: p => name(p) }, { h: 'Opening', n: 1, v: p => qtyf(st(p.id).opening) }, { h: 'Purchased', n: 1, v: p => qtyf(st(p.id).purchased) }, { h: 'Sold', n: 1, v: p => qtyf(st(p.id).sold) },
+    { h: 'Returned', n: 1, v: p => qtyf(st(p.id).returned) }, { h: 'Adjusted', n: 1, v: p => qtyf(st(p.id).adjusted) },
+    { h: 'Available', n: 1, v: p => { const a = st(p.id).available; return tag(qtyf(a), a <= 0 ? 'bad' : a <= num(p.lowStock || S().lowStock) ? 'warn' : 'ok'); } },
+    { h: 'Stock value', n: 1, v: p => money(st(p.id).value), f: money(sum(P, p => st(p.id).value)) }, { h: 'Actions', v: p => btn('Adjust', 'adj-new', p.id) }], P, { attrs, empty });
+  else body = table([{ h: 'Date', v: a => fdate(a.date) }, { h: 'Product', v: a => esc(pname(a.productId)) }, { h: 'Change', n: 1, v: a => (a.qty > 0 ? '+' : '') + qtyf(a.qty) }, { h: 'Reason', v: a => esc(a.reason) }, { h: 'Actions', v: a => btn('Edit', 'adj-edit', a.id) + btn('Delete', 'adj-del', a.id, 'link bad') }], byDate(Repo.db.adjustments), { empty: 'No manual adjustments. Use “Adjust” on the Inventory tab for damaged, lost or found stock.' });
+  return head('Products', 'What you sell, and how much of it you have.', btn('+ Add product', 'product-new', '', 'pri')) + bar + card('', body);
+};
+
+Pages.purchases = () => {
+  const list = byDate(inPeriod(Repo.db.purchases)), trip = id => { const t = Repo.get('trips', id); return t ? t.no : '—'; };
+  const items = p => p.items.map(i => `${esc(pname(i.productId))} <span class="muted">× ${qtyf(i.qty)} @ ${money(i.price)}</span>`).join('<br>');
+  return head('Purchases', 'Every invoice from your wholesale shops. Each purchase keeps its own price.', btn('+ New purchase', 'purchase-new', '', 'pri')) + periodBar() +
+  card('', searchBar(filterSel('pay', 'payment statuses', PAY_STATUS)) + table([
+    { h: 'Purchase', v: p => `<b>${esc(p.no)}</b><br><span class="small muted">${fdate(p.date)}</span>` }, { h: 'Supplier', v: p => esc(p.supplier) + (p.invoice ? `<br><span class="small muted">Invoice ${esc(p.invoice)}</span>` : '') },
+    { h: 'Items', v: items }, { h: 'Trip', v: p => esc(trip(p.tripId)) }, { h: 'Payment', v: p => tag(p.payStatus, p.payStatus === 'Paid' ? 'ok' : 'warn') + `<br><span class="small muted">${esc(p.payMethod)}</span>` },
+    { h: 'Total', n: 1, v: p => money(purchaseTotal(p)), f: money(sum(list, purchaseTotal)) }, { h: 'Actions', v: p => btn('Edit', 'purchase-edit', p.id) + btn('Delete', 'purchase-del', p.id, 'link bad') }],
+    list, { attrs: p => ({ search: [p.no, p.supplier, p.invoice, p.notes, ...p.items.map(i => pname(i.productId))].join(' '), pay: p.payStatus }), empty: 'No purchases in this period. Choose “New purchase”, or change the period above.' }));
+};
+
+Pages.trips = () => {
+  const { sim } = derived(), trips = byDate(inPeriod(Repo.db.trips));
+  const html = trips.map(t => {
+    const exps = Repo.db.tripExpenses.filter(e => e.tripId === t.id), purs = Repo.db.purchases.filter(p => p.tripId === t.id);
+    const lines = purs.flatMap(p => p.items.map((i, k) => ({ p, i, value: num(i.qty) * num(i.price), extra: sim.extra[p.id + ':' + k] || 0 })));
+    const total = sum(exps, e => num(e.amount));
+    return card(`${esc(t.no)} · ${fdate(t.date)} · ${esc(t.label)}`, `<div class="bar">${tag(t.method === 'value' ? 'Shared by purchase cost' : 'Shared equally per unit')}${tag('Expenses ' + money(total))}${btn('+ Expense', 'texp-new', t.id, 'pri')}${btn('+ Purchase', 'purchase-new', t.id, '')}${btn('Edit trip', 'trip-edit', t.id)}${btn('Delete trip', 'trip-del', t.id, 'link bad')}</div>` +
+      table([{ h: 'Date', v: e => fdate(e.date) }, { h: 'Expense', v: e => esc(e.category) + (e.desc ? `<br><span class="small muted">${esc(e.desc)}</span>` : '') }, { h: 'Amount', n: 1, v: e => money(e.amount), f: money(total) }, { h: 'Actions', v: e => btn('Edit', 'texp-edit', e.id) + btn('Delete', 'texp-del', e.id, 'link bad') }], exps, { empty: 'No travel or loading costs recorded for this trip.' }) +
+      (lines.length ? '<h2 style="margin-top:16px">Landed cost (true cost of each product)</h2>' + table([{ h: 'Product', v: l => esc(pname(l.i.productId)) + `<br><span class="small muted">${esc(l.p.no)}</span>` }, { h: 'Qty', n: 1, v: l => qtyf(l.i.qty) }, { h: 'Purchase cost', n: 1, v: l => money(l.value) }, { h: 'Share of expenses', n: 1, v: l => money(l.extra) }, { h: 'Landed cost', n: 1, v: l => money(l.value + l.extra) }, { h: 'Per unit', n: 1, v: l => `<b>${money(div(l.value + l.extra, l.i.qty))}</b>` }], lines)
+        : '<p class="small muted">No purchases are linked to this trip yet. Until then its expenses count directly against profit.</p>'));
+  }).join('');
+  return head('Purchase Expenses', 'Costs of going to buy stock. They are added to the cost of the goods bought on that trip.', btn('+ New trip', 'trip-new', '', '') + btn('+ Expense', 'texp-new', '', 'pri')) + periodBar() + (html || card('', '<div class="empty">No buying trips in this period. Create a trip, add its fuel or fare, then link your purchases to it.</div>'));
+};
+
+Pages.sales = () => {
+  const [tab, bar] = tabs('sales', [['orders','Orders'],['ship','Shipping']]);
+  const { entries } = derived(), td = summarize(entries.filter(e => e.date === today()));
+  const ordersToday = Repo.db.orders.filter(o => o.date === today() && o.status !== 'Cancelled').length;
+  let body;
+  if (tab === 'orders') {
+    const list = byDate(inPeriod(Repo.db.orders));
+    body = card('', searchBar(filterSel('status', 'statuses', ORDER_STATUS) + filterSel('channel', 'channels', CHANNELS)) + table([
+      { h: 'Order', v: o => `<b>${esc(o.no)}</b><br><span class="small muted">${fdate(o.date)}</span>` }, { h: 'Items', v: o => o.items.map(i => `${esc(pname(i.productId))} <span class="muted">× ${qtyf(i.qty)}</span>`).join('<br>') + (o.customer ? `<br><span class="small muted">${esc(o.customer)}</span>` : '') },
+      { h: 'Channel', v: o => esc(o.channel) }, { h: 'Status', v: o => tag(o.status, o.status === 'Cancelled' || o.status === 'Returned' ? 'bad' : o.status === 'Delivered' ? 'ok' : 'warn') + (o.returns && o.returns.length && o.status !== 'Returned' ? ' ' + tag('Part returned', 'warn') : '') + `<br><span class="small muted">${esc(o.payStatus)}</span>` },
+      { h: 'Order value', n: 1, v: o => money(orderTotals(o).total) + (num(o.discount) ? `<br><span class="small muted">discount ${money(o.discount)}</span>` : '') },
+      { h: 'Actions', v: o => btn('Edit', 'order-edit', o.id) + (SOLD_STATUS.includes(o.status) ? btn('Return', 'order-return', o.id) : '') + (o.returns && o.returns.length ? btn('Undo returns', 'order-unreturn', o.id) : '') + btn('Delete', 'order-del', o.id, 'link bad') }],
+      list, { attrs: o => ({ search: [o.no, o.customer, o.notes, ...o.items.map(i => pname(i.productId))].join(' '), status: o.status, channel: o.channel }), empty: 'No orders in this period. Use Quick sale above to record one.' }));
+  } else {
+    const list = byDate(inPeriod(Repo.db.shipments)), col = s => { const o = Repo.get('orders', s.orderId); return o ? num(o.shipCollected) : num(s.collected); };
+    body = card('', `<div class="bar">${btn('+ Shipping entry', 'ship-new', '', 'pri')}</div>` + searchBar(filterSel('provider', 'providers', PROVIDERS)) + table([
+      { h: 'Date', v: s => fdate(s.date) }, { h: 'Order', v: s => { const o = Repo.get('orders', s.orderId); return esc(o ? o.no : '—'); } }, { h: 'Provider', v: s => esc(s.provider) }, { h: 'Status', v: s => tag(s.status) },
+      { h: 'Booked cost', n: 1, v: s => money(s.cost) }, { h: 'Collected', n: 1, v: s => money(col(s)) }, { h: 'Actual paid', n: 1, v: s => money(s.actual), f: money(sum(list, s => num(s.actual))) },
+      { h: 'Collected − paid', n: 1, v: s => { const d = col(s) - num(s.actual); return `<span class="${tone(d)}">${money(d)}</span>`; } }, { h: 'Actions', v: s => btn('Edit', 'ship-edit', s.id) + btn('Delete', 'ship-del', s.id, 'link bad') }],
+      list, { attrs: s => ({ search: [s.provider, s.status, (Repo.get('orders', s.orderId) || {}).no].join(' '), provider: s.provider }), empty: 'No shipping entries in this period.' }));
+  }
+  const quick = card('Quick sale', `<form class="quick" id="quick"><label>Product<select name="product" required>${opts(productOpts(), '')}</select></label><label>Qty<input name="qty" type="number" step="any" min="0.01" value="1" required></label><label>Price each<input name="price" type="number" step="any" min="0" required></label><label>Channel<select name="channel">${opts(CHANNELS, state.lastChannel || 'Offline Retail')}</select></label><label>Shipping collected<input name="ship" type="number" step="any" min="0" value="0"></label><button class="pri">Record sale</button></form><p class="small muted" style="margin:8px 0 0">Saved as a paid, delivered order dated today. Press Enter to record.</p>`);
+  return head('Sales & Orders', 'Record what you sell each day.', btn('+ Full order (multiple products)', 'order-new', '', 'pri')) +
+    `<div class="grid">${kpi('Orders today', ordersToday, false)}${kpi('Units sold today', td.unitsSold - td.unitsReturned, false)}${kpi('Revenue today', td.revenue)}${kpi('Gross profit today (estimate)', td.gross)}${kpi('Net profit today, after expenses', td.net)}</div>` + quick + bar + periodBar() + body;
+};
+
+Pages.expenses = () => {
+  const r = range(), occ = derived().entries.filter(e => e.kind === 'opex' && inRange(e.date, r)), g = groupBy(occ, e => e.category);
+  return head('Operating Expenses', 'Day-to-day running costs. Fuel and fares for buying trips belong under Purchase Expenses, so they are not counted twice.', btn('Add category', 'cat-new', '', '') + btn('+ Expense', 'exp-new', '', 'pri')) + periodBar() +
+  card('Spent in this period: ' + money(sum(occ, e => e.amount)), hbars(Object.keys(g).map(k => [k, sum(g[k], e => e.amount)]).sort((a, b) => b[1] - a[1]))) +
+  card('All expense entries', searchBar(filterSel('category', 'categories', allCats())) + table([
+    { h: 'Date', v: x => fdate(x.date) }, { h: 'Category', v: x => esc(x.category) }, { h: 'Description', v: x => esc(x.desc) },
+    { h: 'Repeats', v: x => x.recurring && x.recurring !== 'none' ? tag(x.recurring) + (x.until ? ` <span class="small muted">until ${fdate(x.until)}</span>` : '') : 'One-time' },
+    { h: 'Amount', n: 1, v: x => money(x.amount) }, { h: 'Actions', v: x => btn('Edit', 'exp-edit', x.id) + btn('Delete', 'exp-del', x.id, 'link bad') }],
+    byDate(Repo.db.expenses), { attrs: x => ({ search: [x.category, x.desc].join(' '), category: x.category }), empty: 'No expenses yet. Add rent, internet, packaging and other running costs.' }));
+};
+const allCats = () => [...new Set(OPEX_CATS.concat(S().customCategories, Repo.db.expenses.map(x => x.category)))];
+
+Pages.fees = () => {
+  const [tab, bar] = tabs('fees', [['list','Fee entries'],['rates','Commission rates'],['profit','Platform profitability']]);
+  let body;
+  if (tab === 'list') {
+    const list = byDate(inPeriod(Repo.db.fees));
+    body = periodBar() + card('', searchBar(filterSel('platform', 'platforms', CHANNELS)) + table([
+      { h: 'Date', v: f => fdate(f.date) }, { h: 'Platform', v: f => esc(f.platform) }, { h: 'Fee type', v: f => esc(f.type) + (f.auto ? ' ' + tag('Auto') : '') },
+      { h: 'Order / Product', v: f => esc((Repo.get('orders', f.orderId) || {}).no || '—') + (f.productId ? '<br>' + esc(pname(f.productId)) : '') }, { h: 'Description', v: f => esc(f.desc) },
+      { h: 'Amount', n: 1, v: f => money(f.amount), f: money(sum(list, f => num(f.amount))) }, { h: 'Actions', v: f => btn('Edit', 'fee-edit', f.id) + btn('Delete', 'fee-del', f.id, 'link bad') }],
+      list, { attrs: f => ({ search: [f.platform, f.type, f.desc, (Repo.get('orders', f.orderId) || {}).no].join(' '), platform: f.platform }), empty: 'No fees in this period.' }));
+  } else if (tab === 'rates') {
+    const rules = CHANNELS.flatMap(c => (S().feeRules[c] || []).map((r, i) => Object.assign({ channel: c, i }, r)));
+    body = card('Your commission rates', `<p class="muted">Enter the rates from your own seller account. When an order is saved for that platform, these fees are added automatically: (order value including shipping × %) + fixed amount.</p><div class="bar">${btn('+ Add rate', 'rule-new', '', 'pri')}</div>` +
+      table([{ h: 'Platform', v: r => esc(r.channel) }, { h: 'Fee type', v: r => esc(r.type) }, { h: 'Percentage', n: 1, v: r => qtyf(r.pct) + '%' }, { h: 'Fixed per order', n: 1, v: r => money(r.fixed) }, { h: 'Actions', v: r => btn('Edit', 'rule-edit', r.channel + '|' + r.i) + btn('Delete', 'rule-del', r.channel + '|' + r.i, 'link bad') }], rules, { empty: 'No rates set. Nothing is added automatically until you add one.' }));
+  } else body = periodBar() + card('Profit by platform', platformTable(platformStats(inPeriod(derived().entries))));
+  return head('Marketplace & Platform Fees', 'Commissions, gateway charges and other platform costs.', btn('+ Fee', 'fee-new', '', 'pri')) + bar + body;
+};
+function platformTable(rows) {
+  return table([{ h: 'Platform', v: x => esc(x.name) }, { h: 'Orders', n: 1, v: x => x.orders }, { h: 'Revenue', n: 1, v: x => money(x.revenue) }, { h: 'Product cost', n: 1, v: x => money(x.cogs + x.proc) }, { h: 'Fees', n: 1, v: x => money(x.fee) }, { h: 'Shipping', n: 1, v: x => money(x.ship) },
+    { h: 'Profit', n: 1, v: x => `<b class="${tone(x.net)}">${money(x.net)}</b>` }, { h: 'Margin', n: 1, v: x => pct(x.margin) }], rows, { empty: 'No platform sales in this period.' }) + '<p class="small muted">Advertising and general expenses are not split between platforms.</p>';
+}
+
+function adStats(r = range()) {
+  const spend = inPeriod(Repo.db.adSpend, r), revenue = summarize(inPeriod(derived().entries, r)).revenue;
+  /* orders/revenue are campaign totals, so ratios use the campaign's whole spend */
+  const rows = Repo.db.ads.filter(c => spend.some(s => s.campaignId === c.id) || inRange(c.start, r)).map(c => {
+    const life = sum(Repo.db.adSpend.filter(s => s.campaignId === c.id), s => num(s.amount));
+    return { c, period: sum(spend.filter(s => s.campaignId === c.id), s => num(s.amount)), life, cpo: num(c.orders) ? life / num(c.orders) : null, roas: life && num(c.revenue) ? num(c.revenue) / life : null };
+  });
+  const total = sum(spend, s => num(s.amount));
+  return { rows, total, share: div(total, revenue) * 100, orders: sum(rows, x => num(x.c.orders)), rev: sum(rows, x => num(x.c.revenue)), life: sum(rows, x => x.life), lifeO: sum(rows.filter(x => num(x.c.orders)), x => x.life), lifeR: sum(rows.filter(x => num(x.c.revenue)), x => x.life) };
+}
+function adTable(a, actions) {
+  return table([{ h: 'Campaign', v: x => `<b>${esc(x.c.name)}</b><br><span class="small muted">${esc(x.c.platform)} · ${fdate(x.c.start)}${x.c.end ? ' – ' + fdate(x.c.end) : ''}</span>` }, { h: 'Daily budget', n: 1, v: x => money(x.c.budget) }, { h: 'Spend in period', n: 1, v: x => money(x.period), f: money(a.total) }, { h: 'Total campaign spend', n: 1, v: x => money(x.life) },
+    { h: 'Orders from ads', n: 1, v: x => num(x.c.orders) || '—' }, { h: 'Cost per order', n: 1, v: x => x.cpo == null ? '—' : money(x.cpo) }, { h: 'Ad revenue', n: 1, v: x => num(x.c.revenue) ? money(x.c.revenue) : '—' }, { h: 'ROAS', n: 1, v: x => x.roas == null ? '—' : x.roas.toFixed(2) + '×' }]
+    .concat(actions ? [{ h: 'Actions', v: x => btn('+ Day spend', 'spend-new', x.c.id) + btn('Edit', 'ad-edit', x.c.id) + btn('Delete', 'ad-del', x.c.id, 'link bad') }] : []), a.rows, { empty: 'No campaigns in this period.' });
+}
+Pages.ads = () => {
+  const a = adStats(), list = byDate(inPeriod(Repo.db.adSpend));
+  return head('Advertising Expenses', 'Track ad spend. Enter orders and revenue only if you know they came from the ad.', btn('+ Day spend', 'spend-new', '', '') + btn('+ Campaign', 'ad-new', '', 'pri')) + periodBar() +
+  `<div class="grid">${kpi('Ad spend', a.total)}${kpi('Cost per ad order', div(a.lifeO, a.orders))}${kpi('Revenue from ads', a.rev)}<div class="card kpi"><span>ROAS (revenue per 1 spent)</span><b>${a.lifeR ? (a.rev / a.lifeR).toFixed(2) + '×' : '—'}</b></div><div class="card kpi"><span>Ad spend as % of all revenue</span><b>${pct(a.share)}</b></div></div>` +
+  card('Campaigns', adTable(a, true)) +
+  card('Daily spend', table([{ h: 'Date', v: s => fdate(s.date) }, { h: 'Campaign', v: s => esc((Repo.get('ads', s.campaignId) || {}).name) }, { h: 'Amount', n: 1, v: s => money(s.amount) }, { h: 'Actions', v: s => btn('Edit', 'spend-edit', s.id) + btn('Delete', 'spend-del', s.id, 'link bad') }], list, { empty: 'No spend recorded in this period.' }));
+};
+
+Pages.analytics = () => {
+  const [tab, bar] = tabs('analytics', [['products','Products'],['time','Profit over time'],['platform','Platforms'],['category','Categories'],['expense','Expenses'],['ads','Advertising'],['pvs','Purchases vs Sales']]);
+  const r = range(), E = inPeriod(derived().entries, r), t = summarize(E);
+  const cols = (first) => [first, { h: 'Revenue', n: 1, v: x => money(x.revenue) }, { h: 'Total expenses', n: 1, v: x => money(x.cogs + x.expenses) }, { h: 'Net profit', n: 1, v: x => `<b class="${tone(x.net)}">${money(x.net)}</b>` }, { h: 'Margin', n: 1, v: x => pct(x.margin) }];
+  let body;
+  if (tab === 'products') {
+    const rows = productStats(r).filter(s => s.bought || s.sold || s.net).sort((a, b) => b.net - a.net);
+    const other = t.net - sum(rows, x => x.net);
+    body = card('Product comparison', searchBar() + table([{ h: 'Product Name', v: x => esc(x.p.name) + ' ' + (x.sold ? tag(x.net >= 0 ? 'Profit' : 'Loss', x.net >= 0 ? 'ok' : 'bad') : '') }, { h: 'Units Purchased', n: 1, v: x => qtyf(x.bought) }, { h: 'Units Sold', n: 1, v: x => qtyf(x.sold) }, { h: 'Avg Purchase Cost', n: 1, v: x => money(x.avgCost) }, { h: 'Avg Selling Price', n: 1, v: x => money(x.avgPrice) }, { h: 'Revenue', n: 1, v: x => money(x.revenue) }, { h: 'Total Expenses', n: 1, v: x => money(x.cost) }, { h: 'Net Profit', n: 1, v: x => `<b class="${tone(x.net)}">${money(x.net)}</b>` }, { h: 'Profit Margin', n: 1, v: x => pct(x.margin) }], rows, { attrs: x => ({ search: x.p.name + ' ' + x.p.sku }) }) +
+      `<p class="small muted">Total expenses include the cost of goods sold and costs linked to that product. Costs not linked to any product (ads, operating expenses and the like) come to ${money(-other)}, giving a business net profit of <b>${money(t.net)}</b>.</p>`);
+  } else if (tab === 'time') {
+    const unit = state.tab.unit || 'day', S1 = series(E, unit);
+    body = `<div class="bar">${[['day','Daily'],['week','Weekly'],['month','Monthly'],['year','Annual']].map(u => btn(u[1], 'tab', 'unit:' + u[0], unit === u[0] ? 'on' : '')).join('')}</div>` + card('Net profit', xyChart(S1.map(x => x.label), [{ name: 'Net profit', color: PALETTE[2], values: S1.map(x => x.net) }], true)) + card('', table(cols({ h: unit === 'week' ? 'Week starting' : 'Period', v: x => unit === 'day' || unit === 'week' ? fdate(x.key) : x.label }), S1.slice().reverse()));
+  } else if (tab === 'platform') body = card('Profit by platform', platformTable(platformStats(E)));
+  else if (tab === 'category') {
+    const g = groupBy(E.filter(e => e.productId), e => (Repo.get('products', e.productId) || {}).category || 'No category');
+    body = card('Profit by category', table(cols({ h: 'Category', v: x => esc(x.name) }), Object.keys(g).map(k => Object.assign({ name: k }, summarize(g[k]))).sort((a, b) => b.net - a.net), { empty: 'No sales in this period.' }));
+  } else if (tab === 'expense') {
+    const g = groupBy(E.filter(e => ['fee','ads','ship','opex'].includes(e.kind) || (e.kind === 'proc' && e.unallocated)), e => e.category || 'Other');
+    body = `<div class="two">${card('By group', hbars(expenseBreakdown(t)))}${card('By category', hbars(Object.keys(g).map(k => [k, sum(g[k], e => e.amount)]).sort((a, b) => b[1] - a[1])))}</div>`;
+  } else if (tab === 'ads') body = card('Advertising performance', adTable(adStats(r)));
+  else {
+    const unit = 'month', g = {};
+    inPeriod(Repo.db.purchases, r).forEach(p => { const k = bucketKey(p.date, unit); (g[k] = g[k] || { p: 0, s: 0 }).p += purchaseTotal(p); });
+    series(E, unit).forEach(x => (g[x.key] = g[x.key] || { p: 0, s: 0 }).s += x.revenue);
+    const keys = Object.keys(g).sort();
+    body = card('Money spent on stock vs money from sales', xyChart(keys.map(k => bucketLabel(k, unit)), [{ name: 'Purchases', color: PALETTE[1], values: keys.map(k => g[k].p) }, { name: 'Sales', color: PALETTE[0], values: keys.map(k => g[k].s) }]) + table([{ h: 'Month', v: k => bucketLabel(k, unit) }, { h: 'Purchases', n: 1, v: k => money(g[k].p) }, { h: 'Sales', n: 1, v: k => money(g[k].s) }], keys));
+  }
+  return head('Profit Analytics', 'See what makes money and what does not.') + periodBar() + bar + body;
+};
+
+Pages.settings = () => {
+  const s = S(), size = JSON.stringify(Repo.db).length;
+  return head('Settings & Backup', 'Your business details and your data.') +
+  card('Business profile', `<div class="calc">${[['Business', s.businessName], ['Owner', s.owner], ['Phone', s.phone], ['Email', s.email], ['Address', s.address], ['Currency', s.currency === 'Other' ? s.currencySymbol : s.currency], ['Date format', s.dateFormat], ['Appearance', s.theme], ['Low-stock warning at', s.lowStock], ['Negative stock', s.allowNegative ? 'Allowed' : 'Blocked']].map(x => `<div><span class="muted">${x[0]}</span><span>${esc(x[1] === '' ? '—' : x[1])}</span></div>`).join('')}</div><div class="actions" style="justify-content:flex-start">${btn('Edit profile and preferences', 'settings-edit', '', 'pri')}</div>`) +
+  card('Backup and export', `<p class="muted">Your data lives only in this browser on this device (${Math.round(size / 1024)} KB used). Clearing browser data erases it, so export a backup regularly.</p><div class="bar">${btn('Export complete backup', 'backup', '', 'pri')}${btn('Restore backup', 'restore', '', '')}</div><input type="file" id="restoreFile" accept=".json,application/json" hidden>
+  <h2 style="margin-top:14px">Export CSV</h2><div class="bar">${[['sales','Sales'],['purchase','Purchases'],['expense','Expenses'],['pl','Profit & Loss'],['product','Products']].map(x => btn(x[1], 'csv-quick', x[0], '')).join('')}</div>`) +
+  card('Danger zone', `<div class="bar">${btn('Clear demo data', 'demo-clear', '', '')}${btn('Reset application', 'reset', '', 'link bad')}</div><p class="small muted">Clear demo data removes only the sample records. Reset erases everything.</p>`);
+};
+
+/* ===== REPORTS: one definition serves preview, print and CSV ===== */
+const REPORTS = [['daily','Daily Report'],['weekly','Weekly Report'],['monthly','Monthly Report'],['annual','Annual Report'],['custom','Custom Date Range'],['product','Product-wise Report'],['purchase','Purchase Report'],['sales','Sales Report'],['expense','Expense Report'],['pl','Net Profit & Loss'],['platform','Platform-wise Report']];
+const C = (k, label, t = 'text', total = false) => ({ k, label, t, total });
+function buildReport(type, r) {
+  const E = inPeriod(derived().entries, r), t = summarize(E);
+  const R = { type, range: r, title: (REPORTS.find(x => x[0] === type) || ['', 'Report'])[1], cols: [], rows: [], summary: [['Sales revenue', t.revenue], ['Gross profit', t.gross], ['Total expenses', t.expenses], ['Net profit', t.net], ['Profit margin', pct(t.margin)], ['Orders', String(t.orders)], ['Units sold', qtyf(t.unitsSold - t.unitsReturned)]] };
+  const m = (k, l) => C(k, l, 'money', true), q = (k, l) => C(k, l, 'qty', true);
+  if (['daily','weekly','monthly','annual','custom'].includes(type)) {
+    R.cols = [C('date', 'Date', 'date'), C('product', 'Product'), q('qty', 'Qty Sold'), m('sales', 'Sales Amount'), m('cost', 'Product Cost'), m('fee', 'Platform Fee'), m('ship', 'Shipping'), m('other', 'Other Expense'), m('net', 'Net Profit')];
+    const g = groupBy(E, e => e.date + '|' + e.productId);
+    R.rows = Object.keys(g).sort().map(k => { const [date, pid] = k.split('|'), s = summarize(g[k]); return { date, product: pid ? pname(pid) : 'General business costs', qty: s.unitsSold - s.unitsReturned, sales: s.revenue, cost: s.cogs, fee: s.fee, ship: s.ship, other: s.proc + s.ads + s.opex + s.loss, net: s.net }; });
+  } else if (type === 'product') {
+    R.cols = [C('product', 'Product'), C('category', 'Category'), q('bought', 'Units Purchased'), q('sold', 'Units Sold'), C('avgCost', 'Avg Purchase Cost', 'money'), C('avgPrice', 'Avg Selling Price', 'money'), m('sales', 'Revenue'), m('cost', 'Total Expenses'), m('net', 'Net Profit'), C('margin', 'Margin', 'pct')];
+    const rows = productStats(r).filter(s => s.bought || s.sold || s.net);
+    R.rows = rows.map(s => ({ product: s.p.name, category: s.p.category, bought: s.bought, sold: s.sold, avgCost: s.avgCost, avgPrice: s.avgPrice, sales: s.revenue, cost: s.cost, net: s.net, margin: s.margin }));
+    const rest = summarize(E.filter(e => !rows.some(x => x.p.id === e.productId)));
+    if (rest.revenue || rest.net) R.rows.push({ product: 'Costs not linked to a product', sales: rest.revenue, cost: rest.cogs + rest.expenses, net: rest.net });
+  } else if (type === 'purchase') {
+    R.cols = [C('date', 'Date', 'date'), C('no', 'Purchase ID'), C('supplier', 'Supplier'), C('invoice', 'Invoice'), C('product', 'Product'), q('qty', 'Qty'), C('price', 'Unit Price', 'money'), m('amount', 'Product Cost'), m('extra', 'Trip Expense Share'), m('landed', 'Landed Cost'), C('pay', 'Payment')];
+    const { sim } = derived();
+    inPeriod(Repo.db.purchases, r).sort((a, b) => a.date.localeCompare(b.date)).forEach(p => p.items.forEach((i, k) => { const amount = num(i.qty) * num(i.price), extra = sim.extra[p.id + ':' + k] || 0; R.rows.push({ date: p.date, no: p.no, supplier: p.supplier, invoice: p.invoice, product: pname(i.productId), qty: num(i.qty), price: num(i.price), amount, extra, landed: amount + extra, pay: p.payStatus + ' · ' + p.payMethod }); }));
+    R.summary = [['Product cost', sum(R.rows, x => x.amount)], ['Trip expense share', sum(R.rows, x => x.extra)], ['Landed cost', sum(R.rows, x => x.landed)], ['Units bought', qtyf(sum(R.rows, x => x.qty))]];
+  } else if (type === 'sales') {
+    R.cols = [C('date', 'Date', 'date'), C('no', 'Order ID'), C('customer', 'Customer'), C('channel', 'Channel'), C('product', 'Product'), q('qty', 'Qty'), C('price', 'Unit Price', 'money'), m('gross', 'Gross Amount'), m('discount', 'Discount'), m('shipping', 'Shipping Collected'), m('refund', 'Refund'), m('amount', 'Counted Sales'), C('status', 'Status'), C('pay', 'Payment')];
+    inPeriod(Repo.db.orders, r).sort((a, b) => a.date.localeCompare(b.date)).forEach(o => { const tt = orderTotals(o), counted = SOLD_STATUS.includes(o.status);
+      o.items.forEach((i, k) => { const gross = num(i.qty) * num(i.price), share = div(gross, tt.gross), discount = share * tt.discount, shipping = (tt.gross ? share : div(num(i.qty), tt.qty)) * tt.ship, refund = sum(returnsOf(o).filter(x => x.line != null ? x.line === k : x.productId === i.productId), x => num(x.refund));
+        R.rows.push({ date: o.date, no: o.no, customer: o.customer, channel: o.channel, product: pname(i.productId), qty: num(i.qty), price: num(i.price), gross: counted ? gross : 0, discount: counted ? discount : 0, shipping: counted ? shipping : 0, refund, amount: counted ? gross - discount + shipping - refund : 0, status: o.status, pay: o.payStatus }); }); });
+    R.summary = [['Gross amount', sum(R.rows, x => x.gross)], ['Discounts', sum(R.rows, x => x.discount)], ['Shipping collected', sum(R.rows, x => x.shipping)], ['Refunds on these orders', sum(R.rows, x => x.refund)], ['Counted sales', sum(R.rows, x => x.amount)]];
+  } else if (type === 'expense') {
+    R.cols = [C('date', 'Date', 'date'), C('group', 'Expense Group'), C('category', 'Category'), C('detail', 'Details'), m('amount', 'Amount')];
+    const add = (date, group, category, detail, amount) => { if (inRange(date, r)) R.rows.push({ date, group, category, detail, amount: num(amount) }); };
+    Repo.db.tripExpenses.forEach(e => add(e.date, 'Buying trip', e.category, ((Repo.get('trips', e.tripId) || {}).no || '') + ' ' + (e.desc || ''), e.amount));
+    Repo.db.fees.forEach(f => add(f.date, 'Platform fee', f.type, f.platform + ' ' + ((Repo.get('orders', f.orderId) || {}).no || ''), f.amount));
+    Repo.db.adSpend.forEach(a => { const c = Repo.get('ads', a.campaignId) || {}; add(a.date, 'Advertising', c.platform, c.name, a.amount); });
+    Repo.db.shipments.forEach(s => add(s.date, 'Shipping', s.provider, (Repo.get('orders', s.orderId) || {}).no || '', s.actual));
+    E.filter(e => e.kind === 'opex').forEach(e => R.rows.push({ date: e.date, group: 'Operating', category: e.category, detail: '', amount: e.amount }));
+    E.filter(e => e.kind === 'loss').forEach(e => R.rows.push({ date: e.date, group: 'Stock loss', category: e.note || '', detail: pname(e.productId), amount: e.amount }));
+    R.rows.sort((a, b) => a.date.localeCompare(b.date));
+    R.summary = [['Total paid and lost', sum(R.rows, x => x.amount)]];
+    R.note = 'Buying-trip costs are shown on the date paid. In profit reports they are counted when the goods are sold.';
+  } else if (type === 'pl') {
+    R.cols = [C('line', 'Item'), C('amount', 'Amount', 'money')];
+    R.rows = [['Product sales after discounts', t.sale], ['Less: refunds', -t.refund], ['Less: purchase cost of items sold', -t.cogs], ['GROSS PROFIT', t.gross, 1], ['Add: shipping collected', t.shipIn], ['Less: buying-trip expenses', -t.proc], ['Less: marketplace fees', -(t.fee - t.payFee)], ['Less: payment fees', -t.payFee], ['Less: advertising', -t.ads], ['Less: shipping paid', -t.ship], ['Less: operating expenses', -t.opex], ['Less: stock losses', -t.loss], ['NET PROFIT', t.net, 1]].map(x => ({ line: x[0], amount: x[1], tot: x[2] }));
+  } else {
+    R.cols = [C('name', 'Platform'), q('orders', 'Orders'), m('revenue', 'Revenue'), m('cost', 'Product Cost'), m('fee', 'Fees'), m('ship', 'Shipping'), m('net', 'Profit'), C('margin', 'Margin', 'pct')];
+    R.rows = platformStats(E).map(x => ({ name: x.name, orders: x.orders, revenue: x.revenue, cost: x.cogs + x.proc, fee: x.fee, ship: x.ship, net: x.net, margin: x.margin }));
+    R.summary = [['Platform revenue', sum(R.rows, x => x.revenue)], ['Profit before ads and general costs', sum(R.rows, x => x.net)], ['Business net profit', t.net]];
+    R.note = 'Advertising and general expenses are not split between platforms.';
+  }
+  return R;
+}
+function reportRange() {
+  const s = state.report, T = today();
+  if (s.type === 'daily') { const d = s.day || T; return [d, d]; }
+  if (s.type === 'weekly') { const d = parseISO(s.day || T), a = addDays(s.day || T, -((d.getDay() + 6) % 7)); return [a, addDays(a, 6)]; }
+  if (s.type === 'monthly') { const [y, m] = (s.month || T.slice(0, 7)).split('-').map(Number); return [iso(new Date(y, m - 1, 1)), iso(new Date(y, m, 0))]; }
+  if (s.type === 'annual') { const y = s.year || T.slice(0, 4); return [y + '-01-01', y + '-12-31']; }
+  return rangeFor(s.type === 'custom' ? 'custom' : s.preset, s.from, s.to);
+}
+const currentReport = () => buildReport(state.report.type, reportRange());
+const visibleCols = R => { const hide = (S().hiddenColumns || {})[R.type] || []; return R.cols.filter(c => !hide.includes(c.k)); };
+const cellText = (c, v) => v == null || v === '' ? '' : c.t === 'money' ? money(v) : c.t === 'date' ? fdate(v) : c.t === 'qty' ? qtyf(v) : c.t === 'pct' ? pct(v) : esc(v);
+function exportCSV(R) {
+  const cols = visibleCols(R);
+  const value = (c, v) => v == null ? '' : typeof v === 'number' ? r2(v) : v;
+  const rows = R.rows.map(row => cols.map(c => value(c, row[c.k])));
+  if (cols.some(c => c.total) && R.rows.length) rows.push(cols.map((c, i) => c.total ? r2(sum(R.rows, x => num(x[c.k]))) : i ? '' : 'TOTAL'));
+  download(`Reseller360-${R.type}-${today()}.csv`, toCSV(cols.map(c => c.label), rows), 'text/csv;charset=utf-8');
+}
+Pages.reports = () => {
+  const s = state.report, R = currentReport(), cols = visibleCols(R), st = S(), r = R.range;
+  const all = r[0] === '0000-01-01' && r[1] === '9999-12-31';
+  const period = all ? 'All time' : r[0] === r[1] ? fdate(r[0]) : (r[0] === '0000-01-01' ? 'Start' : fdate(r[0])) + ' to ' + (r[1] === '9999-12-31' ? 'today' : fdate(r[1]));
+  const input = s.type === 'daily' || s.type === 'weekly' ? `<label>${s.type === 'daily' ? 'Day' : 'Any day in the week'} <input type="date" data-report="day" value="${s.day || today()}"></label>`
+    : s.type === 'monthly' ? `<label>Month <input type="month" data-report="month" value="${s.month || today().slice(0, 7)}"></label>`
+    : s.type === 'annual' ? `<label>Year <input type="number" data-report="year" min="2000" max="2100" value="${s.year || today().slice(0, 4)}"></label>`
+    : s.type === 'custom' ? `<label>From <input type="date" data-report="from" value="${esc(s.from)}"></label><label>To <input type="date" data-report="to" value="${esc(s.to)}"></label>`
+    : periodBar(s).replace('class="bar noprint"', 'class="bar" style="margin:0"').replace(/data-period/g, 'data-report');
+  const totals = cols.some(c => c.total) && R.rows.length ? `<tfoot><tr>${cols.map((c, i) => `<td class="${c.t !== 'text' && c.t !== 'date' ? 'n' : ''}">${c.total ? cellText(c, sum(R.rows, x => num(x[c.k]))) : i ? '' : 'Total'}</td>`).join('')}</tr></tfoot>` : '';
+  const n = c => c.t !== 'text' && c.t !== 'date' ? 'n' : '';
+  return `<div class="noprint">${head('Reports & Printing', 'Choose a report, check the preview, then print or save as PDF from your browser’s print window.', btn('Export CSV', 'csv', '', '') + btn('Print / Save PDF', 'print', '', 'pri'))}
+  <div class="card"><div class="bar"><label>Report <select data-report="type">${opts(REPORTS, s.type)}</select></label>${input}<label>Paper <select data-report="orient">${opts([['portrait', 'A4 portrait'], ['landscape', 'A4 landscape']], s.orient)}</select></label></div>
+  <div class="bar" style="margin:0"><span class="small muted">Columns:</span>${R.cols.map(c => `<label><input type="checkbox" data-col="${c.k}"${cols.includes(c) ? ' checked' : ''}>${c.label}</label>`).join('')}</div></div></div>
+  <div class="paper ${s.orient === 'landscape' ? 'land' : ''}"><div class="meta"><div>${st.logo ? `<img class="logo" src="${st.logo}" alt="">` : ''}<div style="display:inline-block;vertical-align:middle"><h3>${esc(st.businessName || 'My Business')}</h3><div>${esc([st.address, st.phone, st.email].filter(Boolean).join(' · '))}</div></div></div>
+  <div style="text-align:right"><b>${R.title}</b><br>Period: ${period}<br>Generated: ${fdate(today())} ${new Date().toTimeString().slice(0, 5)}</div></div>
+  <div class="sum">${R.summary.map(x => `<div><span>${x[0]}</span><b>${typeof x[1] === 'number' ? money(x[1]) : x[1]}</b></div>`).join('')}</div>
+  ${R.rows.length && cols.length ? `<table><thead><tr>${cols.map(c => `<th class="${n(c)}">${c.label}</th>`).join('')}</tr></thead><tbody>${R.rows.map(row => `<tr class="${row.tot ? 'tot' : ''}">${cols.map(c => `<td class="${n(c)}">${cellText(c, row[c.k])}</td>`).join('')}</tr>`).join('')}</tbody>${totals}</table>` : '<p>No records for this period.</p>'}
+  ${R.note ? `<p class="small">${R.note}</p>` : ''}${Repo.db.orders.some(o => o.demo) ? '<p class="small"><b>Includes sample (demo) data.</b></p>' : ''}<div class="credit">Designed &amp; Developed by IPD MEDIA NETWORKS · https://networks.ipdtamil.com</div></div>`;
+};
+
+/* ===== FORMS AND ACTIONS ===== */
+const F = (k, label, type = 'text', extra = {}) => Object.assign({ k, label, type }, extra);
+const Sel = (k, label, options, extra = {}) => F(k, label, 'select', Object.assign({ options }, extra));
+const req = { required: true };
+/* generic create/edit for a flat record */
+function recordForm(coll, id, title, fields, defaults, opt = {}) {
+  const old = id ? Repo.get(coll, id) : null;
+  openForm({ title: (old ? 'Edit ' : 'Add ') + title, fields, values: old || defaults, onOpen: opt.onOpen, onSave: v => {
+    const msg = opt.check && opt.check(v); if (msg) return msg;
+    return commit(db => { const rec = Object.assign({}, old || { id: uid(coll.slice(0, 3)) }, v); if (opt.before) opt.before(db, rec); Repo.upsert(db, coll, rec); }, title[0].toUpperCase() + title.slice(1) + ' saved.');
+  } });
+}
+function del(coll, id, what, also) {
+  confirmBox('Delete ' + what + '?', 'This cannot be undone.' + (also && also.note ? ' ' + also.note : ''), () => commit(db => { Repo.remove(db, coll, id); if (also && also.run) also.run(db); }, 'Deleted.'));
+}
+const needProducts = () => Repo.db.products.length ? false : (toast('Add a product first.', true), productForm(), true);
+function productForm(id) {
+  recordForm('products', id, 'product', [F('name', 'Product name', 'text', req), F('sku', 'SKU / product code'), F('category', 'Category', 'text', { list: [...new Set(Repo.db.products.map(p => p.category).filter(Boolean))] }), Sel('status', 'Status', ['Active', 'Inactive']),
+    F('cost', 'Default wholesale purchase price', 'number', req), F('price', 'Suggested selling price', 'number', req), Sel('platform', 'Main selling platform', CHANNELS),
+    F('lowStock', 'Warn when stock is at or below', 'number'), F('openingStock', 'Opening stock (units you already have)', 'number'), F('openingCost', 'Cost per opening unit', 'number', { hint: 'Leave 0 to use the wholesale price' }),
+    F('image', 'Product image (optional)', 'image', { full: true }), F('description', 'Description', 'textarea'), F('notes', 'Notes', 'textarea')],
+    { status: 'Active', lowStock: S().lowStock, openingStock: 0, openingCost: 0 }, { check: v => { if (v.sku && Repo.db.products.some(p => p.id !== id && (p.sku || '').toLowerCase() === v.sku.toLowerCase())) return 'Another product already uses this SKU.'; } });
+}
+function productView(id) {
+  const p = Repo.get('products', id), d = $('#dlg'), st = derived().sim.stock[id] || { available: 0, value: 0 };
+  const buys = byDate(Repo.db.purchases).flatMap(x => x.items.filter(i => i.productId === id).map(i => ({ x, i })));
+  const sales = byDate(Repo.db.orders).flatMap(x => x.items.filter(i => i.productId === id).map(i => ({ x, i })));
+  d.innerHTML = `<form method="dialog"><h2>${esc(p.name)}</h2>${p.image ? `<img src="${p.image}" alt="" style="max-height:130px;border-radius:10px">` : ''}<p class="muted">${esc(p.description)}</p><p>${tag('In stock ' + qtyf(st.available))} ${tag('Stock value ' + money(st.value))} ${tag('Purchased ' + qtyf(sum(buys, b => num(b.i.qty))))} ${tag('Sold ' + qtyf(sum(sales.filter(s => SOLD_STATUS.includes(s.x.status)), s => num(s.i.qty))))}</p>
+  <h2>Purchase history</h2>${table([{ h: 'Date', v: b => fdate(b.x.date) }, { h: 'Supplier', v: b => esc(b.x.supplier) }, { h: 'Qty', n: 1, v: b => qtyf(b.i.qty) }, { h: 'Unit price', n: 1, v: b => money(b.i.price) }], buys, { empty: 'No purchases yet.' })}
+  <h2 style="margin-top:14px">Sales history</h2>${table([{ h: 'Date', v: s => fdate(s.x.date) }, { h: 'Order', v: s => esc(s.x.no) + ' · ' + esc(s.x.status) }, { h: 'Qty', n: 1, v: s => qtyf(s.i.qty) }, { h: 'Unit price', n: 1, v: s => money(s.i.price) }], sales, { empty: 'No sales yet.' })}
+  <div class="actions"><button class="pri">Close</button></div></form>`;
+  d.showModal();
+}
+function purchaseForm(id, tripId) {
+  if (!id && needProducts()) return;
+  const old = id && Repo.get('purchases', id);
+  const trips = [['', 'No trip'], ['new', '+ Start a new trip with this purchase']].concat(byDate(Repo.db.trips).map(t => [t.id, t.no + ' · ' + fdate(t.date) + ' · ' + t.label]));
+  openForm({ title: old ? 'Edit ' + old.no : 'New purchase', values: old || { date: today(), tripId: tripId || '', payStatus: 'Paid', payMethod: 'Cash' },
+    fields: [F('date', 'Purchase date', 'date', req), F('supplier', 'Supplier / wholesale shop', 'text', { required: true, list: [...new Set(Repo.db.purchases.map(p => p.supplier))] }), Sel('tripId', 'Buying trip', trips, { hint: 'Link a trip to include travel costs' }), F('invoice', 'Invoice number (optional)'), Sel('payStatus', 'Payment status', PAY_STATUS), Sel('payMethod', 'Payment method', PAY_METHODS), F('notes', 'Notes', 'textarea')],
+    lines: { items: old ? old.items : [], priceLabel: 'Unit purchase price', priceKey: 'cost' },
+    onSave: (v, items) => commit(db => {
+      if (v.tripId === 'new') { const t = { id: uid('tri'), no: Repo.nextNo(db, 'TRIP'), date: v.date, label: v.supplier, method: 'value' }; db.trips.push(t); v.tripId = t.id; }
+      Repo.upsert(db, 'purchases', Object.assign(old ? { id: old.id } : { id: uid('pur'), no: Repo.nextNo(db, 'PUR') }, v, { items }));
+    }, 'Purchase saved.') });
+}
+function tripForm(id) {
+  recordForm('trips', id, 'trip', [F('date', 'Trip date', 'date', req), F('label', 'Trip name or market', 'text', req), Sel('method', 'How to share trip costs', [['value', 'In proportion to purchase cost'], ['units', 'Equally per unit bought']], { full: true })], { date: today(), method: 'value' }, { before: (db, rec) => { if (!rec.no) rec.no = Repo.nextNo(db, 'TRIP'); } });
+}
+function tripExpForm(id, tripId) {
+  if (!Repo.db.trips.length) { toast('Create a buying trip first.', true); return tripForm(); }
+  const list = byDate(Repo.db.trips).map(t => [t.id, t.no + ' · ' + fdate(t.date) + ' · ' + t.label]), t = Repo.get('trips', tripId);
+  recordForm('tripExpenses', id, 'trip expense', [Sel('tripId', 'Buying trip', list, req), F('date', 'Expense date', 'date', req), Sel('category', 'Category', TRIP_CATS), F('amount', 'Amount', 'number', req), F('desc', 'Description', 'textarea')],
+    { tripId: tripId || list[0][0], date: t ? t.date : today(), category: 'Fuel' }, { check: v => v.amount > 0 ? '' : 'Amount must be more than zero.' });
+}
+function orderForm(id) {
+  if (!id && needProducts()) return;
+  const old = id && Repo.get('orders', id);
+  openForm({ title: old ? 'Edit ' + old.no : 'New order', values: old || { date: today(), channel: state.lastChannel || 'Offline Retail', status: 'Delivered', payStatus: 'Paid', discount: 0, shipCollected: 0, autoFees: true },
+    fields: [F('date', 'Order date', 'date', req), Sel('channel', 'Sales channel', CHANNELS), Sel('status', 'Order status', ORDER_STATUS, { hint: 'Pending and Cancelled are not counted as sales' }), Sel('payStatus', 'Payment status', PAY_STATUS), F('customer', 'Customer name (optional)'), F('discount', 'Discount on whole order', 'number'), F('shipCollected', 'Shipping charge collected', 'number'), F('autoFees', 'Add platform fees from my commission rates', 'checkbox'), F('notes', 'Notes', 'textarea')],
+    lines: { items: old ? old.items : [], priceLabel: 'Selling price per unit', priceKey: 'price' },
+    onSave: (v, items) => {
+      if (v.discount > sum(items, i => i.qty * i.price)) return 'Discount cannot be more than the items total.';
+      if (old && old.returns && old.returns.length && JSON.stringify(old.items.map(i => [i.productId, +i.qty])) !== JSON.stringify(items.map(i => [i.productId, +i.qty]))) return 'This order has returns. Use “Undo returns” before changing its products or quantities.';
+      if (old && old.status === 'Returned' && v.status !== 'Returned' && v.status !== 'Cancelled' && old.returns && old.returns.length) return 'This order was returned. Use “Undo returns” first.';
+      const res = commit(db => {
+        const o = Object.assign({}, old || { id: uid('ord'), no: Repo.nextNo(db, 'ORD') }, v, { items });
+        if (o.status === 'Returned' && !o.returnDate) o.returnDate = old ? today() : o.date;
+        if (o.status !== 'Returned') delete o.returnDate;
+        Repo.upsert(db, 'orders', o); autoFees(db, o);
+      }, 'Order saved.');
+      return res;
+    } });
+}
+function returnForm(id) {
+  const o = Repo.get('orders', id), t = orderTotals(o), done = returnsOf(o);
+  const left = o.items.map((i, k) => num(i.qty) - sum(done.filter(r => r.line === k), r => num(r.qty)));
+  if (left.every(q => q <= 0)) return toast('Everything on this order is already returned.', true);
+  const unit = o.items.map(i => r2(div(t.net, t.gross) * num(i.price)));
+  openForm({ title: 'Return / refund for ' + o.no, saveLabel: 'Record return', values: Object.assign({ date: today(), restock: true }, ...left.map((q, k) => ({ ['q' + k]: 0 }))),
+    fields: [F('date', 'Return date', 'date', req)].concat(o.items.map((i, k) => F('q' + k, `Units returned: ${esc(pname(i.productId))} (up to ${qtyf(left[k])}, paid ${money(unit[k])} each)`, 'number', { full: true }))).concat([F('refund', 'Total refund given', 'number', { hint: 'Filled in for you; change it if you refunded a different amount' }), F('restock', 'Put returned items back into stock (untick if damaged)', 'checkbox', { full: true })]),
+    onOpen: form => form.addEventListener('input', e => { if (/^q\d+$/.test(e.target.name)) form.elements.refund.value = r2(sum(unit, (u, k) => u * num(form.elements['q' + k].value))); }),
+    onSave: v => {
+      const rows = o.items.map((i, k) => ({ line: k, productId: i.productId, qty: v['q' + k] })).filter(x => x.qty > 0);
+      if (!rows.length) return 'Enter how many units came back.';
+      if (rows.some(x => x.qty > left[x.line] + 1e-9)) return 'You cannot return more than was sold.';
+      if (v.date < o.date) return 'The return date is before the order date.';
+      if (v.refund > t.total + 1e-9) return 'The refund is more than the order value.';
+      const q = sum(rows, x => x.qty);
+      return commit(db => {
+        const d = db.orders.find(x => x.id === id);
+        d.returns = done.concat(rows.map(x => ({ date: v.date, line: x.line, productId: x.productId, qty: x.qty, refund: v.refund * x.qty / q, restock: v.restock })));
+        if (left.every((l, k) => l - (rows.find(x => x.line === k) || { qty: 0 }).qty <= 1e-9)) { d.status = 'Returned'; d.returnDate = v.date; }
+      }, 'Return recorded.');
+    } });
+}
+function shipForm(id) {
+  const old = id && Repo.get('shipments', id), lo = old && Repo.get('orders', old.orderId);
+  openForm({ title: old ? 'Edit shipping entry' : 'Add shipping entry', values: old ? Object.assign({}, old, { collected: lo ? lo.shipCollected : old.collected }) : { date: today(), provider: 'India Post', status: 'Booked', cost: 0, actual: 0, collected: 0 },
+    fields: [F('date', 'Date', 'date', req), Sel('orderId', 'Order', orderOpts()), Sel('provider', 'Shipping provider', PROVIDERS), Sel('status', 'Delivery status', SHIP_STATUS), F('cost', 'Booked shipping cost', 'number'), F('actual', 'Actual amount you paid', 'number', { hint: 'Used for profit. Leave 0 to use the booked cost' }), F('collected', 'Amount collected from customer', 'number', { hint: 'For a linked order this updates the order' })],
+    onOpen: form => form.elements.orderId.addEventListener('change', e => { const o = Repo.get('orders', e.target.value); if (o) form.elements.collected.value = o.shipCollected || 0; }),
+    onSave: v => commit(db => {
+      if (!v.actual) v.actual = v.cost;
+      const o = db.orders.find(x => x.id === v.orderId);
+      if (o) { o.shipCollected = v.collected; v.collected = 0; autoFees(db, o); }
+      Repo.upsert(db, 'shipments', Object.assign(old ? { id: old.id } : { id: uid('shi') }, v));
+    }, 'Shipping entry saved.') });
+}
+function expForm(id) {
+  recordForm('expenses', id, 'expense', [F('date', 'Date (first date if repeating)', 'date', req), Sel('category', 'Category', allCats()), F('amount', 'Amount', 'number', req), Sel('recurring', 'Repeats', [['none', 'One-time'], ['daily', 'Every day'], ['weekly', 'Every week'], ['monthly', 'Every month']]), F('until', 'Repeat until (optional)', 'date'), F('desc', 'Description', 'textarea')],
+    { date: today(), category: 'Internet', recurring: 'none' }, { check: v => v.amount <= 0 ? 'Amount must be more than zero.' : v.until && v.until < v.date ? '“Repeat until” is before the first date.' : '' });
+}
+function feeForm(id) {
+  recordForm('fees', id, 'fee', [Sel('platform', 'Platform', CHANNELS), Sel('type', 'Fee type', FEE_TYPES), F('date', 'Date', 'date', req), Sel('orderId', 'Order (optional)', orderOpts()), Sel('productId', 'Product (optional)', [['', 'None']].concat(productOpts().slice(1))),
+    F('percent', 'Calculate from percentage (optional)', 'number', { hint: '% of the selected order, including shipping' }), F('amount', 'Fee amount', 'number', req), F('desc', 'Description', 'textarea')],
+    { platform: 'Amazon', type: 'Marketplace Commission', date: today() }, { check: v => v.amount > 0 ? '' : 'Fee amount must be more than zero.', before: (db, rec) => { rec.auto = false; delete rec.percent; },
+      onOpen: form => { const calc = () => { const o = Repo.get('orders', form.elements.orderId.value), p = num(form.elements.percent.value); if (o && p) form.elements.amount.value = r2(orderTotals(o).total * p / 100); };
+        form.elements.percent.addEventListener('input', calc); form.elements.orderId.addEventListener('change', () => { const o = Repo.get('orders', form.elements.orderId.value); if (o) { form.elements.platform.value = o.channel; form.elements.date.value = o.date; } calc(); }); } });
+}
+function ruleForm(key) {
+  const [ch, i] = key ? key.split('|') : ['', ''], old = key && S().feeRules[ch][+i];
+  openForm({ title: (old ? 'Edit' : 'Add') + ' commission rate', values: old ? Object.assign({ channel: ch }, old) : { channel: 'Amazon', type: 'Marketplace Commission', pct: 0, fixed: 0 },
+    fields: [Sel('channel', 'Platform', CHANNELS), Sel('type', 'Fee type', FEE_TYPES), F('pct', 'Percentage of order value', 'number'), F('fixed', 'Fixed amount per order', 'number')],
+    onSave: v => {
+      if (v.pct > 100) return 'Percentage cannot be more than 100.';
+      if (!v.pct && !v.fixed) return 'Enter a percentage or a fixed amount.';
+      return commit(db => { const R = db.settings.feeRules; if (old) R[ch].splice(+i, 1); (R[v.channel] = R[v.channel] || []).push({ type: v.type, pct: v.pct, fixed: v.fixed }); }, 'Rate saved. It applies to orders you save from now on.');
+    } });
+}
+/* spread a campaign total evenly over its dates, exact to the paisa */
+function spreadSpend(db, c, total) {
+  const end = c.end && c.end >= c.start ? c.end : c.start, days = [];
+  for (let d = c.start; d <= end && days.length < 1000; d = addDays(d, 1)) days.push(d);
+  const cents = Math.round(total * 100), each = Math.floor(cents / days.length);
+  days.forEach((d, i) => { const a = (i === days.length - 1 ? cents - each * (days.length - 1) : each) / 100; if (a > 0) db.adSpend.push({ id: uid('ads'), campaignId: c.id, date: d, amount: a, demo: c.demo }); });
+}
+function adForm(id) {
+  const old = id && Repo.get('ads', id);
+  openForm({ title: (old ? 'Edit' : 'Add') + ' campaign', values: old || { platform: AD_PLATFORMS[0], start: today(), budget: 0, orders: 0, revenue: 0 },
+    fields: [Sel('platform', 'Advertising platform', AD_PLATFORMS), F('name', 'Campaign name', 'text', req), F('start', 'Start date', 'date', req), F('end', 'End date', 'date'), F('budget', 'Daily budget', 'number')]
+      .concat(old ? [] : [F('total', 'Total spend already made (optional)', 'number', { hint: 'Spread evenly over the dates. Or leave 0 and add each day’s spend' })]).concat([F('orders', 'Orders generated by ads (optional)', 'number'), F('revenue', 'Revenue generated by ads (optional)', 'number'), F('notes', 'Notes', 'textarea')]),
+    onSave: v => {
+      if (v.end && v.end < v.start) return 'End date is before start date.';
+      const total = v.total; delete v.total;
+      return commit(db => { const c = Repo.upsert(db, 'ads', Object.assign(old ? { id: old.id } : { id: uid('ads') }, v)); if (total) spreadSpend(db, c, total); }, 'Campaign saved.');
+    } });
+}
+function spendForm(id, campaignId) {
+  if (!Repo.db.ads.length) { toast('Create a campaign first.', true); return adForm(); }
+  const list = Repo.db.ads.map(c => [c.id, c.name + ' · ' + c.platform]);
+  recordForm('adSpend', id, 'daily spend', [Sel('campaignId', 'Campaign', list, req), F('date', 'Date', 'date', req), F('amount', 'Actual spend for this day', 'number', req)], { campaignId: campaignId || list[0][0], date: today() }, { check: v => v.amount > 0 ? '' : 'Amount must be more than zero.' });
+}
+function adjForm(id, productId) {
+  if (!id && needProducts()) return;
+  recordForm('adjustments', id, 'stock adjustment', [Sel('productId', 'Product', productOpts(productId), req), F('date', 'Date', 'date', req), F('qty', 'Change in units (use minus to remove)', 'number', { required: true, min: -1000000 }), F('unitCost', 'Cost per unit (only when adding)', 'number', { hint: 'Leave 0 to use the wholesale price' }), F('reason', 'Reason', 'text', { required: true, full: true, list: ['Damaged', 'Lost', 'Gift or sample', 'Stock count correction', 'Found stock'] })],
+    { productId: productId || '', date: today(), unitCost: 0 }, { check: v => v.qty ? '' : 'Change cannot be zero.' });
+}
+function settingsForm() {
+  openForm({ title: 'Business profile and preferences', values: S(),
+    fields: [F('businessName', 'Business name'), F('owner', 'Owner name'), F('phone', 'Phone number', 'tel'), F('email', 'Email', 'email'), F('address', 'Address', 'textarea'), Sel('currency', 'Currency', [['INR', 'INR (₹)'], ['MYR', 'MYR (RM)'], ['USD', 'USD ($)'], ['Other', 'Other']]), F('currencySymbol', 'Symbol (for “Other”)'), Sel('dateFormat', 'Date format', ['DD MMM YYYY', 'DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY-MM-DD']), Sel('theme', 'Appearance', [['light', 'Light'], ['dark', 'Dark']]), F('lowStock', 'Low-stock warning level', 'number'), F('allowNegative', 'Allow negative stock (sell before recording the purchase)', 'checkbox', { full: true }), F('logo', 'Business logo (optional)', 'image', { full: true })],
+    onSave: v => commit(db => Object.assign(db.settings, v), 'Settings saved.', { skipStockCheck: true }) });
+}
+function restore(file) {
+  const fr = new FileReader();
+  fr.onload = () => {
+    let db;
+    try { const j = JSON.parse(fr.result); db = j && j.data ? j.data : j; if (!db || !db.schemaVersion || !Array.isArray(db.products)) throw new Error('This is not a Reseller360 backup file.'); db = safeIds(migrate(db)); buildLedger(db); }
+    catch (e) { return toast('Restore failed: ' + e.message + ' Your current data is unchanged.', true); }
+    confirmBox('Restore this backup?', `It has ${db.products.length} products, ${db.purchases.length} purchases and ${db.orders.length} orders. It will replace everything currently saved. Export a backup first if you need the current data.`, () => {
+      try { if (Repo.locked && Repo.raw) Repo.adapter.keepCopy(Repo.raw); Repo.persist(db); Repo.db = db; Repo.locked = ''; Repo.version++; toast('Backup restored.'); render(); }
+      catch (e) { toast('Could not save the backup in this browser (storage full or blocked).', true); }
+    });
+  };
+  fr.readAsText(file);
+}
+
+const Actions = {
+  tab: id => { const [p, t] = id.split(':'); state.tab[p] = t; render(); },
+  goto: id => { state.tab[id] = undefined; location.hash = id; setTimeout(() => { const s = $('#quick select'); if (s) s.focus(); }, 60); },
+  'product-new': () => productForm(), 'product-edit': productForm, 'product-view': productView,
+  'product-del': id => {
+    const db = Repo.db, used = db.purchases.some(p => p.items.some(i => i.productId === id)) || db.orders.some(o => o.items.some(i => i.productId === id)) || db.adjustments.some(a => a.productId === id) || db.fees.some(f => f.productId === id);
+    if (used) return toast('This product has history, so it cannot be deleted. Edit it and set Status to Inactive instead.', true);
+    del('products', id, 'product');
+  },
+  'purchase-new': trip => purchaseForm('', trip), 'purchase-edit': id => purchaseForm(id), 'purchase-del': id => del('purchases', id, 'purchase', { note: 'Its stock will be removed.' }),
+  'trip-new': () => tripForm(), 'trip-edit': tripForm,
+  'trip-del': id => del('trips', id, 'trip', { note: 'Its expenses are deleted too. Purchases stay, without the trip.', run: db => { db.tripExpenses = db.tripExpenses.filter(e => e.tripId !== id); db.purchases.forEach(p => { if (p.tripId === id) p.tripId = ''; }); } }),
+  'texp-new': trip => tripExpForm('', trip), 'texp-edit': id => tripExpForm(id), 'texp-del': id => del('tripExpenses', id, 'expense'),
+  'order-new': () => orderForm(), 'order-edit': orderForm, 'order-return': returnForm,
+  'order-unreturn': id => confirmBox('Undo returns?', 'All returns and refunds on this order are removed.', () => commit(db => { const o = db.orders.find(x => x.id === id); delete o.returns; delete o.returnDate; if (o.status === 'Returned') o.status = 'Delivered'; }, 'Returns removed.')),
+  'order-del': id => del('orders', id, 'order', { note: 'Fees and shipping entries linked to it are deleted too. To keep a record, set the status to Cancelled instead.', run: db => { db.fees = db.fees.filter(f => f.orderId !== id); db.shipments = db.shipments.filter(s => s.orderId !== id); } }),
+  'ship-new': () => shipForm(), 'ship-edit': shipForm, 'ship-del': id => del('shipments', id, 'shipping entry'),
+  'exp-new': () => expForm(), 'exp-edit': expForm, 'exp-del': id => del('expenses', id, 'expense', { note: 'A repeating expense is removed from all dates. To stop it, set “Repeat until” instead.' }),
+  'cat-new': () => openForm({ title: 'Add expense category', fields: [F('name', 'Category name', 'text', req)], onSave: v => allCats().some(c => c.toLowerCase() === v.name.toLowerCase()) ? 'That category already exists.' : commit(db => db.settings.customCategories.push(v.name), 'Category added.') }),
+  'fee-new': () => feeForm(), 'fee-edit': feeForm, 'fee-del': id => del('fees', id, 'fee'),
+  'rule-new': () => ruleForm(), 'rule-edit': ruleForm,
+  'rule-del': key => { const [ch, i] = key.split('|'); confirmBox('Delete this rate?', 'Fees already recorded are not changed.', () => commit(db => db.settings.feeRules[ch].splice(+i, 1), 'Rate deleted.')); },
+  'ad-new': () => adForm(), 'ad-edit': adForm, 'ad-del': id => del('ads', id, 'campaign', { note: 'Its daily spend entries are deleted too.', run: db => db.adSpend = db.adSpend.filter(s => s.campaignId !== id) }),
+  'spend-new': c => spendForm('', c), 'spend-edit': id => spendForm(id), 'spend-del': id => del('adSpend', id, 'spend entry'),
+  'adj-new': p => adjForm('', p), 'adj-edit': id => adjForm(id), 'adj-del': id => del('adjustments', id, 'adjustment'),
+  'settings-edit': () => settingsForm(),
+  backup: () => download(`Reseller360-backup-${today()}.json`, Repo.locked && Repo.raw ? Repo.raw : JSON.stringify({ app: 'Reseller360', exported: new Date().toISOString(), data: Repo.db }, null, 1), 'application/json'),
+  restore: () => $('#restoreFile').click(),
+  'demo-clear': () => confirmBox('Clear demo data?', 'Removes the sample records only. Records you entered are kept, along with any sample items they depend on.', () => commit(db => clearDemo(db), 'Demo data cleared.', { skipStockCheck: true })),
+  reset: () => confirmBox('Reset the whole application?', '<b>Every record and setting will be permanently erased.</b> Export a backup first.', () => {
+    try { const db = emptyDB(); Repo.persist(db); Repo.db = db; Repo.locked = ''; Repo.version++; toast('Application reset.'); render(); } catch (e) { toast('Could not reset: storage is blocked.', true); }
+  }, 'RESET'),
+  'csv-quick': type => exportCSV(buildReport(type, rangeFor('all'))),
+  csv: () => exportCSV(currentReport()),
+  print: () => window.print()
+};
+
+/* ===== ROUTER, EVENTS, START ===== */
+const NAV = [['dashboard','Dashboard'],['products','Products'],['purchases','Purchases'],['trips','Purchase Expenses'],['sales','Sales & Orders'],['expenses','Operating Expenses'],['fees','Marketplace & Platform Fees'],['ads','Advertising Expenses'],['analytics','Profit Analytics'],['reports','Reports & Printing'],['settings','Settings & Backup']];
+let lastPage = '';
+function render() {
+  const page = Pages[location.hash.slice(1)] ? location.hash.slice(1) : 'dashboard';
+  const s = S();
+  document.documentElement.dataset.theme = s.theme;
+  $('#side').classList.remove('open');
+  $$('#side a, #bottom a').forEach(a => { const on = a.hash === '#' + page; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  const demo = COLLECTIONS.some(c => Repo.db[c].some(x => x.demo));
+  $('#notice').innerHTML = Repo.locked ? `<div class="banner bad noprint"><span>${esc(Repo.locked)}</span><span>${btn('Download the saved data', 'backup', '', '')} ${btn('Go to Settings', 'goto', 'settings', '')}</span></div>`
+    : demo ? `<div class="banner noprint"><span>You are looking at <b>sample data</b>. Clear it before entering your own records.</span>${btn('Clear demo data', 'demo-clear', '', 'pri')}</div>` : '';
+  const view = $('#view'), y = scrollY, same = page === lastPage;
+  try { view.innerHTML = Pages[page](); }
+  catch (e) { console.error(e); view.innerHTML = `<div class="card">This page could not be shown (${esc(e.message)}). Your data has not been changed. Export a backup from Settings.</div>`; }
+  if (same) { view.style.animation = 'none'; scrollTo(0, y); } else { view.style.animation = ''; scrollTo(0, 0); animateNumbers(); }
+  lastPage = page;
+  document.title = 'Reseller360 · ' + NAV.find(n => n[0] === page)[1];
+  $('#pagecss').textContent = `@page{size:A4 ${state.report.orient};margin:12mm 10mm 16mm;@bottom-center{content:"Page " counter(page) " of " counter(pages);font-size:9px;color:#666}}`;
+}
+function animateNumbers() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const els = $$('[data-count]'), t0 = performance.now();
+  const step = now => { const k = Math.min(1, (now - t0) / 500), e = 1 - Math.pow(1 - k, 3);
+    els.forEach(el => { const v = +el.dataset.count * (k < 1 ? e : 1); el.textContent = el.dataset.money ? money(v) : qtyf(k < 1 ? Math.round(v) : v); });
+    if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function quickSale(f) {
+  const productId = f.product.value, qty = num(f.qty.value), price = num(f.price.value), bad = [...f.elements].find(x => !x.checkValidity());
+  if (bad || !productId) { (bad || f.product).focus(); return toast('Choose a product and enter quantity and price.', true); }
+  state.lastChannel = f.channel.value;
+  const ok = commit(db => {
+    const o = { id: uid('ord'), no: Repo.nextNo(db, 'ORD'), date: today(), channel: f.channel.value, status: 'Delivered', payStatus: 'Paid', customer: '', items: [{ productId, qty, price }], discount: 0, shipCollected: num(f.ship.value), autoFees: true, notes: '' };
+    db.orders.push(o); autoFees(db, o);
+  }, 'Sale recorded.');
+  if (ok === true) $('#quick [name=product]').focus();
+}
+function init() {
+  const links = NAV.map(n => `<a href="#${n[0]}">${n[1]}</a>`).join('');
+  $('#side').innerHTML = `<div class="brand">Reseller360<small>Smart Business Profit Manager</small></div><nav>${links}</nav>`;
+  $('#bottom').innerHTML = [['dashboard','Home'],['sales','Sales'],['purchases','Purchases'],['reports','Reports']].map(n => `<a href="#${n[0]}">${n[1]}</a>`).join('') + '<button type="button" id="more">More</button>';
+  $('#more').onclick = () => $('#side').classList.toggle('open');
+  document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && Actions[b.dataset.act]) Actions[b.dataset.act](b.dataset.id); });
+  document.addEventListener('input', e => { const bar = e.target.closest('.filters'); if (bar) applyFilters(bar); });
+  document.addEventListener('submit', e => { if (e.target.id === 'quick') { e.preventDefault(); quickSale(e.target); } });
+  document.addEventListener('change', e => {
+    const el = e.target, d = el.dataset;
+    if (el.closest('.filters')) applyFilters(el.closest('.filters'));
+    else if (el.name === 'product' && el.closest('#quick')) { const p = Repo.get('products', el.value); if (p) el.form.price.value = p.price; }
+    else if (d.period) { state[d.period] = el.value; render(); }
+    else if (d.report) { state.report[d.report] = el.value; render(); }
+    else if (d.col) {
+      const type = state.report.type, hidden = new Set((S().hiddenColumns || {})[type] || []);
+      el.checked ? hidden.delete(d.col) : hidden.add(d.col);
+      const save = db => (db.settings.hiddenColumns = db.settings.hiddenColumns || {})[type] = [...hidden];
+      if (Repo.locked) { save(Repo.db); render(); } else commit(save, '', { skipStockCheck: true });
+    } else if (el.id === 'restoreFile' && el.files[0]) { restore(el.files[0]); el.value = ''; }
+  });
+  addEventListener('hashchange', () => { if ($('#dlg').open) $('#dlg').close(); render(); });
+  /* another tab saved: reload so this tab never overwrites it with old data */
+  addEventListener('storage', e => { if (e.key === APP.key) { if ($('#dlg').open) $('#dlg').close(); Repo.locked = ''; Repo.load(); Repo.version++; render(); toast('Updated with changes from another tab.'); } });
+  Repo.load(seedDemo);
+  render();
+}
+init();
+</script>
+</body>
+</html>
